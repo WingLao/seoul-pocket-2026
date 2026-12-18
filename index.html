@@ -866,6 +866,11 @@
 .leg span{display:block;margin-top:3px;font-size:13px;color:var(--muted)}
 a.leg b:after{content:" ↗";color:var(--primary-text)}
 .trip a.ref{display:inline-block;padding:7px 0;color:var(--primary-text);font-size:13px}
+
+.wx-head,.wx-slots{display:flex;gap:6px;justify-content:space-between;flex-wrap:wrap}
+.wx-head strong,.wx-slots strong,.wx-card a{color:var(--primary-text)}
+.wx-slots{margin:9px 0}.wx-slots div{flex:1 1 70px;text-align:center;background:var(--surface-2);border-radius:11px;padding:8px 1px;font-size:12px;line-height:1.55}
+.wx-slots strong{font-size:17px}.wx-card small{font-size:12px}
 </style>
 </head>
 <body>
@@ -1830,6 +1835,81 @@ Chinese/English interpreter preferred.</div>
     }
 
 
+    const wxUrl='https://api.open-meteo.com/v1/forecast?latitude=37.5665,37.4602&longitude=126.978,126.4407&hourly=temperature_2m,precipitation_probability,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FSeoul&forecast_days=7&past_days=5';
+    const wxFallback={"stamp":1797572797000,"days":{"day1":{"min":-3.1,"max":3.5,"code":2,"rain":0,"slots":[[0,2,0],[-3.1,1,0]]},"day2":{"min":-5.2,"max":0.5,"code":3,"rain":0,"slots":[[-5.2,0,0],[0.3,2,0],[-2.2,1,0]]},"day3":{"min":-6.3,"max":3.6,"code":3,"rain":2,"slots":[[-4.3,2,0],[3.6,0,1],[1.8,1,2]]},"day4":{"min":-3.1,"max":3.5,"code":2,"rain":0,"slots":[[-1.2,1,0],[3.5,0,0],[0.6,2,0]]},"day5":{"min":0,"max":6,"code":3,"rain":2,"slots":[[0.6,3,2],[3.2,3,0]]}}};
+    const wxSlots={
+      day1:[[1,23,'抵達仁川'],[0,0,'首爾翌日',1]],
+      day2:[[0,8,'出門'],[0,16,'南山周邊'],[0,19,'漢南']],
+      day3:[[0,10,'出門'],[0,16,'駱山周邊'],[0,18,'梨泰院']],
+      day4:[[0,10,'出門'],[0,14,'聖水'],[0,20,'Costco']],
+      day5:[[0,4,'九老候車'],[1,6,'仁川機場']]
+    };
+    const wxKey='seoul-winter-202612-v1';
+    const wxDate=t=>new Date(t+9*3600000).toISOString();
+    const wxFmt=n=>n==null?'—':Number(n.toFixed(1))+'°C';
+    const wxRain=n=>n==null?'—':n+'%';
+    function wxSky(n,h=12){
+      if(n==null)return '暫缺';
+      if(n<3)return (h>=18||h<7?'🌙 ':['☀️ ','🌤️ ','⛅ '][n])+['晴','晴間多雲','多雲'][n];
+      if(n===3)return '☁️ 陰';
+      if(n<=48)return '🌫️ 霧';
+      if(n>=95)return '⛈️ 雷雨';
+      if([56,57,66,67].includes(n))return '🧊 凍雨';
+      if((n>=71&&n<=77)||n>=85)return '🌨️ 雪';
+      return n<60?'🌦️ 毛毛雨':'🌧️ 雨';
+    }
+    function wxPack(data){
+      const value=n=>Number.isFinite(n)?n:null;
+      const days={};
+      for(const day of DAYS){
+        const d=data[0].daily,i=d.time.indexOf(day.isoDate);
+        if(i<0||!Number.isFinite(d.temperature_2m_min[i])||!Number.isFinite(d.temperature_2m_max[i]))continue;
+        const slots=wxSlots[day.id].map(([place,h,label,offset=0])=>{
+          const date=new Date(Date.parse(day.isoDate)+86400000*offset).toISOString().slice(0,10);
+          const hourly=data[place].hourly,j=hourly.time.indexOf(date+'T'+String(h).padStart(2,'0')+':00');
+          if(j<0||!Number.isFinite(hourly.temperature_2m[j]))throw Error('hour missing');
+          return [hourly.temperature_2m[j],value(hourly.weather_code[j]),value(hourly.precipitation_probability[j])];
+        });
+        days[day.id]={min:d.temperature_2m_min[i],max:d.temperature_2m_max[i],code:value(d.weather_code[i]),rain:value(d.precipitation_probability_max[i]),slots};
+      }
+      if(!Object.keys(days).length)throw Error('no trip dates');
+      return {stamp:Date.now(),days};
+    }
+    let wxData=wxFallback,wxStatus='內建預報';
+    try{
+      const saved=JSON.parse(localStorage.getItem(wxKey));
+      if(saved?.stamp>wxFallback.stamp && DAYS.every(d=>Array.isArray(saved.days[d.id]?.slots))){wxData=saved;wxStatus='上次取得'}
+    }catch{}
+    function weatherContent(day){
+      const {min,max,code,rain,slots}=wxData.days[day.id];
+      const stamp=wxDate(wxData.stamp).slice(5,16).replace('-','/').replace('T',' ');
+      const past=wxDate(Date.now()).slice(0,10)>day.isoDate;
+      return `<div class="wx-head"><b>首爾 · ${wxSky(code)}</b><strong>${wxFmt(min)} ～ ${wxFmt(max)}</strong></div>
+        <small>全日低溫至高溫 · 最高降水機率 ${wxRain(rain)}</small>
+        <div class="wx-slots">${slots.map(([temp,sky,prob],i)=>{
+          const [,h,label]=wxSlots[day.id][i];
+          return `<div><b>${label}</b><br>${String(h).padStart(2,'0')}:00<br><strong>${wxFmt(temp)}</strong><br>${wxSky(sky,h)}<br>降水 ${wxRain(prob)}</div>`;
+        }).join('')}</div>
+        <small>${slots.some(([t])=>t<=-4)?'出門有嚴寒時段，帶手套、帽子和暖包。':min<=0?'早晚氣溫偏低，備好保暖外套。':''}${rain>=40?' 帶備雨具。':''}</small>
+        <small><a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> · ${past?'過往預報':wxStatus} ${stamp}（韓國）</small>`;
+    }
+    async function refreshWeather(){
+      const today=wxDate(Date.now()).slice(0,10);
+      if(today>'2026-12-22'||document.hidden)return;
+      const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),10000);
+      try{
+        const res=await fetch(wxUrl,{signal:ctrl.signal,referrerPolicy:'no-referrer',cache:'no-store'});
+        if(!res.ok)throw Error('weather');
+        const next=wxPack(await res.json());
+        if(!DAYS.every(d=>next.days[d.id]))throw Error('incomplete');
+        wxData=next;wxStatus='取得於';
+        try{localStorage.setItem(wxKey,JSON.stringify(next))}catch{}
+      }catch{wxStatus='更新失敗 · 沿用'}finally{clearTimeout(timer)}
+      for(const d of DAYS){
+        const box=document.getElementById('wx-'+d.id);
+        if(box)box.innerHTML=weatherContent(d);
+      }
+    }
     function travelPlan(day){
       const q=i=>day.mapPins[i].query,H=HOTEL_DEST,A='Incheon International Airport Terminal 1',S='Seongsu Station Seoul',N='N Seoul Tower';
       const legs={
@@ -1892,6 +1972,7 @@ Chinese/English interpreter preferred.</div>
           </div>
         `;
 
+        html+=`<section id="wx-${day.id}" class="trip wx-card" aria-label="天氣預報">${weatherContent(day)}</section>`;
         if(day.id==='day1') html+=`<section class="trip" id="arrival-fares">
 <h3>今晚怎樣回九老？｜2 人合計</h3>
 <small>首爾時間 · 暫按 22:45 降落 T1，23:45 取完行李。以下為預算，抵達時間均為翌日凌晨。</small>
@@ -2226,6 +2307,9 @@ Chinese/English interpreter preferred.</div>
     renderChecklists();
     renderPhrases();
     loadNotesUI();
+    refreshWeather();
+    setInterval(refreshWeather,1800000);
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-wxData.stamp>1800000)refreshWeather()});
   </script>
 </body>
 </html>
