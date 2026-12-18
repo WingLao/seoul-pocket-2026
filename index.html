@@ -1230,7 +1230,7 @@ Chinese/English interpreter preferred.</div>
             mapQuery: HOTEL_DEST,
             transitOrigin: 'Incheon International Airport Terminal 1',
             naverQuery: '포포인츠 바이 쉐라톤 조선 서울 구로',
-            route: '若仍有 6004，T1 一樓 6A3 上車 → 롯데시티호텔구로（17751）下車，步行至九老福朋。',
+            route: '若 23:45 出關，6004 已收車。直接搭首爾普通的士到飯店，預計 00:40–01:00 抵達。',
             desc: '若錯過末班，00:10 可查 N6000 至鹽倉站（염창역），再轉的士。若已售罄或行李多，機場直接搭的士。'
           },
           {
@@ -1836,7 +1836,8 @@ Chinese/English interpreter preferred.</div>
         day1:()=>[
           ['16:00','澳門機場報到','暫按 NX826 澳門 18:10 → 仁川 22:45。航班及航廈以機票為準。'],
           ['22:45','仁川 T1 入境','取行李後查 6004 往九老末班。若已收車，直接查看夜班車。',A,H],
-          ['00:10','翌日 · N6000 夜班車','往高速巴士客運站方向，在鹽倉站下車轉的士回九老。售罄或誤車就從機場搭的士。',A,'염창역 서울']
+          ['23:45','建議直接搭普通的士','兩人合計預留 ₩80,000，若已到鐵路月台也可查 23:56 普通車。'],
+          ['00:10','備選 · 翌日 N6000 夜班車','往高速巴士客運站方向，在鹽倉站下車轉的士回九老。售罄或誤車就從機場搭的士。',A,'염창역 서울']
         ],
         day2:()=>[
           ['08:15','九老 → 明洞 · 60 分','2 號線往大林，乙支路入口 6 號口出站。09:15 到診所，09:30 時段待核實。',H,q(0)],
@@ -1891,6 +1892,17 @@ Chinese/English interpreter preferred.</div>
           </div>
         `;
 
+        if(day.id==='day1') html+=`<section class="trip" id="arrival-fares">
+<h3>今晚怎樣回九老？｜2 人合計</h3>
+<small>首爾時間 · 暫按 22:45 降落 T1，23:45 取完行李。以下為預算，抵達時間均為翌日凌晨。</small>
+<div class="leg"><time>23:45</time><div><b>首選 · 普通的士直達九老福朋</b><span>約 00:40–01:00 到店</span><strong>₩60,000–80,000</strong> · 約 MOP 358–477<span>T1 一樓 5C、6C、6D 找往首爾的普通的士。兩人同車，只付一份車費。預算已計深夜加成及約 ₩3,200 過路費。</span></div></div>
+<button class="btn btn-taxi" onclick="openDriverModal('포포인츠 바이 쉐라톤 서울 구로','서울 구로구 디지털로32길 72','九老福朋酒店')">給司機看韓文地址</button>
+<div class="leg"><time>23:04</time><div><b>6004 末班 · 趕上才搭</b><span>約 00:35 到店 · 只剩 19 分鐘，勿預計趕得上</span><strong>₩34,000</strong> · 約 MOP 203<span>每人 ₩17,000。T1 一樓 6A3，購票前確認九老福朋下車站。</span></div></div>
+<div class="leg"><time>23:56</time><div><b>省錢 · 機場鐵路＋的士</b><span>約 01:00–01:25 到店</span><strong>₩30,700–43,700</strong> · 約 MOP 183–260<span>只適合已到月台。T1 地下一樓搭 AREX 普通列車往數碼媒體城，金浦機場站（김포공항역）下車。交通卡 ₩4,350 × 2，另預 ₩22,000–35,000 轉的士。先查末班顯示。</span></div></div>
+<div class="leg"><time>00:10</time><div><b>N6000 夜班巴士＋的士</b><span>約 01:20–01:40 到店</span><strong>₩50,000–60,000</strong> · 約 MOP 298–358<span>₩17,000 × 2，約 01:00 到鹽倉站（염창역），另預 ₩16,000–26,000 轉的士。若售罄，下一班 00:50。</span></div></div>
+<small>首爾普通的士 23:00–02:00 加收 40%，以上已計入。實付按咪錶、實際過路費及路況，叫車平台費另計。12/17 參考匯率 ₩10,000 ≈ MOP 59.59。</small>
+<a class="ref" target="_blank" rel="noopener" href="https://www.airport.kr/ap_en/1515/subview.do">機場的士站 ↗</a>　<a class="ref" target="_blank" rel="noopener" href="https://www.airport.kr/ap_en/1507/subview.do">夜班巴士 ↗</a>
+</section>`;
         html += travelPlan(day);
         // Interactive Embedded Google Map Panel
         if (curPin) {
