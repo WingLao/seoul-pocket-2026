@@ -858,7 +858,15 @@
     }
     [data-theme="light"] .toast { background: #0f172a; color: #f8fafc; }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-  </style>
+  
+.trip{background:var(--surface);border:1px solid var(--border);border-radius:16px;margin:12px 0;padding:14px;box-shadow:var(--shadow)}
+.trip h3{margin:0;font-size:16px}.trip small{color:var(--muted);font-size:12px;line-height:1.55;display:block;margin:4px 0}
+.leg{display:grid;grid-template-columns:50px minmax(0,1fr);gap:9px;color:var(--text);padding:11px 0;border-top:1px solid var(--border);text-decoration:none;line-height:1.45;font-size:14px}
+.leg time{font-weight:800;color:var(--primary-text);font-variant-numeric:tabular-nums}
+.leg span{display:block;margin-top:3px;font-size:13px;color:var(--muted)}
+a.leg b:after{content:" ↗";color:var(--primary-text)}
+.trip a.ref{display:inline-block;padding:7px 0;color:var(--primary-text);font-size:13px}
+</style>
 </head>
 <body>
 
@@ -919,7 +927,7 @@
         <div class="card-hero" onclick="openLightbox(this.querySelector('img').src, 'VandS Clinic 明洞本店（本思醫院）')">
           <img id="bookingClinicImg" alt="VandS Clinic 明洞本店" />
           <span class="time-pill-img">💉 12/19（六）09:30</span>
-          <span class="tag-pill-img tag-img-fixed">固定醫美・必帶護照正本</span>
+          <span class="tag-pill-img tag-img-fixed">醫美待核實・必帶護照正本</span>
         </div>
         <div style="font-size:13.5px; margin-bottom:8px;">
           <strong>地點：</strong>Semicolon Myeongdong 11F, 90 Namdaemun-ro（2 號線「乙支路入口站 6 號口」走 1 分）<br />
@@ -940,12 +948,12 @@ Chinese/English interpreter preferred.</div>
         </div>
       </div>
 
-      <div class="section-title">🐷 12/20（日）18:30 梨泰院 Pig Restaurant 本店</div>
+      <div class="section-title">🐷 12/20（日）18:30 待確認｜梨泰院 Pig Restaurant 本店</div>
       <div class="card">
         <div class="card-hero" onclick="openLightbox(this.querySelector('img').src, '梨泰院 Pig Restaurant 本店（돼지래스토랑）')">
           <img id="bookingPigImg" alt="Pig Restaurant 本店" />
           <span class="time-pill-img">🐷 12/20（日）18:30</span>
-          <span class="tag-pill-img tag-img-food">Google 5.0 滿分烤豬</span>
+          <span class="tag-pill-img tag-img-food">訂位待確認</span>
         </div>
         <div style="font-size:13.5px; margin-bottom:8px;">
           <strong>本店（돼지래스토랑）：</strong>서울 용산구 이태원동 128-19<br />
@@ -963,9 +971,9 @@ Chinese/English interpreter preferred.</div>
 
       <div class="section-title">🥩 其他關鍵預約與退稅備忘</div>
       <div class="card" style="font-size:13.5px;">
-        <p style="margin:0 0 8px;"><strong>• 12/19 19:15 韓瓦談 漢南本店（待訂）：</strong>Catchtable／Naver／飯店代訂。地址 <code>서울 용산구 독서당로 65-1 2층</code>；無位時改吃明洞或市廳「滿足五香豬腳」。</p>
+<p><strong>12/19 19:00 韓瓦談 漢南本店 · 2 位已確認</strong><br>17:20 從南山下山，18:40 到店。서울 용산구 독서당로 65-1 2층</p>
         <p style="margin:0 0 8px;"><strong>• 12/19 傍晚 南山首爾塔門票：</strong>Klook／Trip.com 先買 QR code，免現場排售票處。</p>
-        <p style="margin:0 0 8px;"><strong>• 12/21 聖水＆收官餐：</strong>能洞水芹菜用 <strong>Catchtable</strong> 抽號；<strong>真味食堂醬油蟹</strong>週一有開但需提前訂位，備案延南洞「風川鰻魚」。</p>
+<p>12/21 18:00 真味食堂未訂到，先按延南洞晚餐安排行車。</p>
         <p style="margin:0;"><strong>• 12/22 仁川 T1 退稅：</strong>購物退稅單集中收好 → 出境大廳電子退稅機（KIOSK）掃護照與單據 → 入關後於 <strong>28 號登機門附近</strong> 領現金或退卡。（本次醫美專案無退稅）</p>
       </div>
 
@@ -1035,7 +1043,7 @@ Chinese/English interpreter preferred.</div>
         </div>
       </div>
 
-      <div class="section-title">🚇 地鐵 2 號線直達速查表（從九老數碼園區站出發）</div>
+      <div class="section-title">🚇 地鐵 2 號線直達速查表（九老出發，估算含步行候車）</div>
       <div class="card" style="padding:10px 14px;">
         <table class="metro-table">
           <thead>
@@ -1050,37 +1058,37 @@ Chinese/English interpreter preferred.</div>
             <tr>
               <td>弘大／延南洞</td>
               <td><span class="line2-dot"></span>弘大入口</td>
-              <td><strong>18 分</strong></td>
+              <td><strong>45 分</strong></td>
               <td><a class="btn btn-sm btn-transit" href="https://www.google.com/maps/dir/?api=1&origin=Guro+Digital+Complex+Station+Seoul&destination=Hongik+Univ+Station+Seoul&travelmode=transit" target="_blank" rel="noopener">查車</a></td>
             </tr>
             <tr>
               <td>滿足豬腳／高麗蔘雞</td>
               <td><span class="line2-dot"></span>市廳站</td>
-              <td><strong>26 分</strong></td>
+              <td><strong>55 分</strong></td>
               <td><a class="btn btn-sm btn-transit" href="https://www.google.com/maps/dir/?api=1&origin=Guro+Digital+Complex+Station+Seoul&destination=City+Hall+Station+Seoul&travelmode=transit" target="_blank" rel="noopener">查車</a></td>
             </tr>
             <tr>
               <td>明洞／VandS 醫美</td>
               <td><span class="line2-dot"></span>乙支路入口 6口</td>
-              <td><strong>28 分</strong></td>
+              <td><strong>60 分</strong></td>
               <td><a class="btn btn-sm btn-transit" href="https://www.google.com/maps/dir/?api=1&origin=Guro+Digital+Complex+Station+Seoul&destination=Euljiro+1-ga+Station+Seoul&travelmode=transit" target="_blank" rel="noopener">查車</a></td>
             </tr>
             <tr>
               <td>🎬 乙支路 3 街巷弄</td>
               <td><span class="line2-dot"></span>乙支路 3 街</td>
-              <td><strong>29 分</strong></td>
+              <td><strong>60 分</strong></td>
               <td><a class="btn btn-sm btn-transit" href="https://www.google.com/maps/dir/?api=1&origin=Guro+Digital+Complex+Station+Seoul&destination=Euljiro+3-ga+Station+Seoul&travelmode=transit" target="_blank" rel="noopener">查車</a></td>
             </tr>
             <tr>
               <td>廣藏市場／FIKEE</td>
               <td><span class="line2-dot"></span>乙支路 4 街 4口</td>
-              <td><strong>31 分</strong></td>
+              <td><strong>65 分</strong></td>
               <td><a class="btn btn-sm btn-transit" href="https://www.google.com/maps/dir/?api=1&origin=Guro+Digital+Complex+Station+Seoul&destination=Euljiro+4-ga+Station+Seoul&travelmode=transit" target="_blank" rel="noopener">查車</a></td>
             </tr>
             <tr>
               <td>聖水洞商圈</td>
               <td><span class="line2-dot"></span>聖水站</td>
-              <td><strong>40 分</strong></td>
+              <td><strong>75 分</strong></td>
               <td><a class="btn btn-sm btn-transit" href="https://www.google.com/maps/dir/?api=1&origin=Guro+Digital+Complex+Station+Seoul&destination=Seongsu+Station+Seoul&travelmode=transit" target="_blank" rel="noopener">查車</a></td>
             </tr>
           </tbody>
@@ -1185,7 +1193,7 @@ Chinese/English interpreter preferred.</div>
         isoDate: '2026-12-18',
         weekday: '五',
         title: '澳門 → 仁川 T1 → 九老入住',
-        subtitle: '晚班機抵韓、深夜直達飯店、清甜牛骨湯暖胃早睡',
+        subtitle: '澳門時間出發 • 抵韓後用首爾時間（快 1 小時）',
         mapPins: [
           { label: '🏨 九老福朋飯店', query: 'Four Points by Sheraton Josun Seoul Guro', kr: '포포인츠 바이 쉐라톤 조선 서울 구로', note: '2 號線九老數碼園區站步行 2 分鐘' },
           { label: '✈️ 仁川機場 T1', query: 'Incheon International Airport Terminal 1', kr: '인천국제공항 제1여객터미널', note: '澳門航空抵達航廈' },
@@ -1193,7 +1201,7 @@ Chinese/English interpreter preferred.</div>
         ],
         alert: {
           type: 'warn',
-          text: '⏰ 6004 機場巴士末班約 23:04 幾乎趕不上！抵仁川後直接搭預訂接機或 Uber / Kakao T 最暖最省力；記得向飯店備註 Late Check-in（約 00:30–01:00 入住）。'
+          text: '抵達時間暫按機票示例。過關後先查 6004；若已收車，改看深夜巴士或的士。提前通知飯店凌晨入住。'
         },
         stops: [
           {
@@ -1211,7 +1219,7 @@ Chinese/English interpreter preferred.</div>
           },
           {
             id: 'd1-3',
-            time: '23:45–00:45',
+            time: '23:45 起',
             tag: '入住飯店',
             tagClass: 'tag-fixed',
             imgTagClass: 'tag-img-fixed',
@@ -1222,12 +1230,12 @@ Chinese/English interpreter preferred.</div>
             mapQuery: HOTEL_DEST,
             transitOrigin: 'Incheon International Airport Terminal 1',
             naverQuery: '포포인츠 바이 쉐라톤 조선 서울 구로',
-            route: 'Uber / Kakao T / 接機直達（約 55 分，約 ₩55,000–₩75,000）｜若趕得上 6004 巴士亦可查車',
-            desc: '零下氣溫免拖行李換車，直達飯店大廳辦理入住。'
+            route: '若仍有 6004，T1 一樓 6A3 上車 → 롯데시티호텔구로（17751）下車，步行至九老福朋。',
+            desc: '若錯過末班，00:10 可查 N6000 至鹽倉站（염창역），再轉的士。若已售罄或行李多，機場直接搭的士。'
           },
           {
             id: 'd1-4',
-            time: '00:45–01:30',
+            time: '入住後',
             tag: '宵夜選配',
             tagClass: 'tag-food',
             imgTagClass: 'tag-img-food',
@@ -1260,15 +1268,15 @@ Chinese/English interpreter preferred.</div>
         isoDate: '2026-12-19',
         weekday: '六',
         title: '明洞醫美・乙支路咖啡・南山首爾塔・韓牛',
-        subtitle: '08:40 出發｜2 號線直達明洞 → 01A 公車上南山看日落夜景',
+        subtitle: '08:15 離開九老 • 17:20 下山 • 19:00 韓瓦談已訂 2 位',
         mapPins: [
           { label: '💉 VandS 醫美', query: 'VandS Clinic Myeongdong Seoul', kr: '밴스의원 명동점', note: '09:30 報到｜2 號線乙支路入口站 6 號口' },
           { label: '🍲 高峰蔘雞湯', query: 'Gobong Samgyetang Myeongdong Seoul', kr: '고봉삼계탕 명동점', note: '診所步行 5 分鐘，桑黃藥膳湯' },
           { label: '☕ 乙支路 3 街', query: 'Euljiro 3-ga Station Seoul', kr: '을지로3가 카페거리', note: '🎬 復古巷弄咖啡廳休息充電' },
           { label: '🚌 忠武路 01A 站', query: 'Chungmuro Station Exit 2 Seoul', kr: '충무로역 2번출구 대한극장 앞', note: '搭 01A 暖氣公車直上南山山頂' },
-          { label: '🗼 南山首爾塔', query: 'N Seoul Tower', kr: '남산서울타워', note: '17:15 日落＋17:35 百萬夜景' },
-          { label: '🥩 韓瓦談漢南', query: 'Hanwadam Hannam, 65-1 Dokseodang-ro, Yongsan-gu, Seoul', kr: '한와담 한남본점', note: '19:15 熟成韓牛（待訂）' },
-          { label: '🍖 滿足五香豬腳', query: 'Manjok Ohyang Jokbal City Hall Seoul', kr: '만족오향족발 시청본점', note: '晚餐備案｜市廳站 2 號線直回飯店' }
+          { label: '🗼 南山首爾塔', query: 'N Seoul Tower', kr: '남산서울타워', note: '17:20 準備下山' },
+          { label: '🥩 韓瓦談漢南', query: 'Hanwadam Hannam, 65-1 Dokseodang-ro, Yongsan-gu, Seoul', kr: '한와담 한남본점', note: '19:00 熟成韓牛（已訂 2 位）' },
+          { label: '🚌 轉 402', query: '남산도서관 서울', kr: '남산도서관 용산도서관 03168', note: '往新沙方向，到 03165 下車' }
         ],
         alert: {
           type: 'danger',
@@ -1278,7 +1286,7 @@ Chinese/English interpreter preferred.</div>
           {
             id: 'd2-2',
             time: '09:30–11:30',
-            tag: '固定醫美',
+            tag: '醫美待核實',
             tagClass: 'tag-fixed',
             imgTagClass: 'tag-img-fixed',
             img: 'vands_clinic_myeongdong.jpg',
@@ -1288,7 +1296,7 @@ Chinese/English interpreter preferred.</div>
             mapQuery: 'VandS Clinic Myeongdong Seoul',
             transitOrigin: 'Guro Digital Complex Station Seoul',
             naverQuery: '밴스의원 명동점',
-            route: '08:40 出發｜地鐵 2 號線「九老數碼園區站」免換乘直達「乙支路入口站 6 號口」（約 28 分）',
+            route: '08:15 離開飯店，2 號線往大林、弘大入口方向 → 乙支路入口站 6 號口，預計 09:15 抵達，預留 15 分鐘。',
             desc: '韓版除皺肉毒（眼周＋眉間）＋ Shurink Universe 300 發（下臉拉提、避開消脂模式）。預估含稅 ₩143,000–₩176,000（約 HK$845–$1,038，無退稅）。',
             tip: '英文溝通備註已放在底部「📌 預約」頁，報到可直接一鍵複製或給櫃檯看！'
           },
@@ -1326,7 +1334,7 @@ Chinese/English interpreter preferred.</div>
           },
           {
             id: 'd2-4',
-            time: '13:15–15:30',
+            time: '13:15–15:00',
             tag: '🎬 劇點＆咖啡',
             tagClass: 'tag-drama',
             imgTagClass: 'tag-img-drama',
@@ -1341,7 +1349,7 @@ Chinese/English interpreter preferred.</div>
           },
           {
             id: 'd2-5',
-            time: '15:45–17:35',
+            time: '16:00–17:20',
             tag: '🎬 日落夜景',
             tagClass: 'tag-drama',
             imgTagClass: 'tag-img-drama',
@@ -1352,48 +1360,48 @@ Chinese/English interpreter preferred.</div>
             mapQuery: 'N Seoul Tower',
             transitOrigin: 'Chungmuro Station Exit 2 Seoul',
             naverQuery: '남산서울타워',
-            route: '忠武路站 2 號口（大韓劇場前）搭「01A 暖氣公車」直上山頂（約 15 分，免排寒風纜車！）',
-            desc: '12 月首爾約 17:15 日落、17:35 全城點燈，一次收齊夕陽 → 藍調 → 百萬夜景，避開 19:00 尖峰！',
-            tip: '預先用 Klook / Trip.com 買好觀景台 QR code；約 17:35 搭 01A 下山。'
+            route: '15:00 從乙支路 3 街步行到忠武路站 2 號出口，搭 01A 至首爾塔，預留 60 分鐘連候車及上坡。',
+            desc: '先看市景，再看日落。人多時留在戶外展望區，避免觀景台排隊耽誤晚餐。',
+            tip: '17:20 離開觀景區，直接往山頂公車站，不再繞回明洞。'
           },
           {
             id: 'd2-6',
-            time: '17:35–18:35',
-            tag: '冬夜街景',
+            time: '17:20–18:40',
+            tag: '公車轉乘',
             tagClass: 'tag-move',
             imgTagClass: 'tag-img-move',
-            img: 'myeongdong_night_street.jpg',
-            title: '下山逛明洞冬夜街景',
-            mapQuery: 'Myeongdong Shopping Street Seoul',
+
+            title: '南山圖書館轉 402 往漢南',
+            mapQuery: '남산도서관 서울',
             transitOrigin: 'N Seoul Tower',
-            naverQuery: '명동거리',
-            route: '01A 下山往明洞方向',
-            desc: '逛明洞聖誕燈飾與冬夜街頭小吃，視下山進度調整停留時間。'
+            naverQuery: '남산도서관 용산도서관 03168',
+            route: '山頂搭 01A 到南山圖書館（남산도서관），步行至 03168 站，搭 402 往新沙站方向。',
+            desc: '在 순천향대학병원·한남오거리（03165）下車，步行至韓瓦談二樓。目標 18:40 到店。'
           },
           {
             id: 'd2-7',
-            time: '19:15',
-            tag: '🎬 熟成韓牛',
+            time: '19:00–20:30',
+            tag: '已訂 2 位',
             tagClass: 'tag-food',
             imgTagClass: 'tag-img-food',
             img: 'hanwoo_bbq.jpg',
-            title: '晚餐：韓瓦談 漢南本店（待訂）或 明洞／市廳備案',
+            title: '韓瓦談 漢南本店｜19:00 已確認',
             krName: '한와담 한남본점',
             krAddr: '서울 용산구 독서당로 65-1 2층',
             mapQuery: 'Hanwadam Hannam, 65-1 Dokseodang-ro, Yongsan-gu, Seoul',
-            transitOrigin: 'Myeongdong Station Seoul',
+            transitOrigin: '남산도서관 서울',
             naverQuery: '한와담 한남본점',
-            route: '約 18:30–18:40 從明洞搭公車／地鐵（漢南站）或叫車往漢南洞',
+            route: '18:40 到店，出示 CATCHTABLE 訂位。20:30 後步行至漢南站，搭京義中央線往龍山方向，在弘大入口換 2 號線回九老。',
             desc: '《大都市的愛情法》取景 1++ 低溫熟成韓牛＋專人代烤（兩人約 HK$950–1,450）。',
-            options: [
-              {
-                name: '備案：滿足五香豬腳 市廳本店（만족오향족발）',
-                meta: '若韓瓦談客滿或想早回飯店，必比登溫熱蒜醬豬腳，飯後 2 號線直回九老｜兩人約 HK$260–340',
-                krCopy: '만족오향족발 시청본점',
-                mapQuery: 'Manjok Ohyang Jokbal City Hall Seoul',
-                img: 'jokbal_seoul.jpg'
-              }
-            ]
+
+
+
+
+
+
+
+
+
           }
         ]
       },
@@ -1404,21 +1412,21 @@ Chinese/English interpreter preferred.</div>
         isoDate: '2026-12-20',
         weekday: '日',
         title: '廣藏市場・FIKEE 書屋・駱山公園・梨泰院烤豬',
-        subtitle: '睡飽 10:30 出發｜重點控時：17:25 離開駱山往梨泰院 18:30 用餐',
+        subtitle: '10:10 出門 • 15:00 離開咖啡店 • 17:00 下山',
         mapPins: [
           { label: '🥟 廣藏市場', query: 'Gwangjang Market Seoul', kr: '광장시장', note: '11:15 早午餐｜2 號線乙支路 4 街站 4 號口' },
-          { label: '📚 FIKEE 書屋咖啡', query: 'FIKEE Seosulla-gil Jongno Seoul', kr: '파이키 서순라길', note: '13:30 廣藏步行 10 分，宗廟石牆景' },
-          { label: '🌇 駱山公園', query: 'Naksan Park, 41 Naksan-gil, Jongno-gu, Seoul', kr: '낙산공원', note: '16:15 拍黃昏城郭（搭小區公車 종로03 或計程車直上山頂）' },
+          { label: '📚 FIKEE 書屋咖啡', query: 'FIKEE Seosulla-gil Jongno Seoul', kr: '파이키 서순라길', note: '13:30 廣藏步行預留 25 分，宗廟石牆景' },
+          { label: '🌇 駱山公園', query: 'Naksan Park, 41 Naksan-gil, Jongno-gu, Seoul', kr: '낙산공원', note: '16:00 抵達，17:00 搭 종로03 下山' },
           { label: '🐷 Pig Restaurant 本店', query: '128-19 Itaewon-dong, Yongsan-gu, Seoul', kr: '돼지래스토랑 본점', note: '18:30 梨泰院熟成烤豬肉（6 號線梨泰院站）' }
         ],
         alert: {
           type: 'warn',
-          text: '💵 廣藏市場備約 ₩50,000 現金！上駱山公園搭綠色小區公車「종로03」直上山頂終點站（或從 FIKEE 叫車 12 分約 ₩8,000），切忌零下爬陡坡！'
+          text: '廣藏市場備好現金。17:00 前到駱山公園公車站，預留 75 分鐘往梨泰院。18:30 晚餐仍待確認。'
         },
         stops: [
           {
             id: 'd3-2',
-            time: '11:15–13:15',
+            time: '11:15–13:05',
             tag: '市場早午餐',
             tagClass: 'tag-food',
             imgTagClass: 'tag-img-food',
@@ -1429,7 +1437,7 @@ Chinese/English interpreter preferred.</div>
             mapQuery: 'Buchon Yukhoe Gwangjang Market Seoul',
             transitOrigin: 'Guro Digital Complex Station Seoul',
             naverQuery: '광장시장 부촌육회',
-            route: '10:30 出發｜地鐵 2 號線直達「乙支路 4 街站 4 號口」步行 5 分（約 31 分）',
+            route: '10:10 出發，2 號線往大林方向 → 乙支路 4 街站 4 號出口，步行往廣藏市場。',
             desc: '週日睡到自然醒直達市場！必吃四天王：順熙家綠豆煎餅、富村生牛肉（必比登，配甜脆水梨）、故鄉刀削麵、麻藥飯捲＋熱魚板湯。兩人約 HK$200–300。',
             options: [
               {
@@ -1443,7 +1451,7 @@ Chinese/English interpreter preferred.</div>
           },
           {
             id: 'd3-3',
-            time: '13:30–15:45',
+            time: '13:30–15:00',
             tag: '🎬 劇點咖啡',
             tagClass: 'tag-drama',
             imgTagClass: 'tag-img-drama',
@@ -1454,12 +1462,12 @@ Chinese/English interpreter preferred.</div>
             mapQuery: 'FIKEE Seosulla-gil Jongno Seoul',
             transitOrigin: 'Gwangjang Market Seoul',
             naverQuery: '파이키 서순라길',
-            route: '從廣藏市場步行約 10 分鐘',
+            route: '13:05 出發，沿宗廟石牆走到西巡邏街，預留 25 分鐘。',
             desc: '《大都市的愛情法》取景書屋咖啡！正對古色古香宗廟石牆路，全室內暖氣超安靜好坐，喝熱拿鐵配甜點徹底消化暖身（兩人約 HK$100–160）。'
           },
           {
             id: 'd3-4',
-            time: '16:15–17:25',
+            time: '16:00–17:00',
             tag: '🎬 告白名場面',
             tagClass: 'tag-drama',
             imgTagClass: 'tag-img-drama',
@@ -1470,14 +1478,14 @@ Chinese/English interpreter preferred.</div>
             mapQuery: 'Naksan Park, 41 Naksan-gil, Jongno-gu, Seoul',
             transitOrigin: '81 Seosulla-gil, Jongno-gu, Seoul',
             naverQuery: '낙산공원',
-            route: '16:00 從 FIKEE 搭小區公車「종로03」直上山頂，或叫車 12 分直上入口（零爬陡坡！）',
-            desc: '高煐×奎浩第 5 集告白名場面！16:30 起拍黃昏城郭與首爾全景。',
-            tip: '⏰ 17:20 往搭車處走 → 17:25 出發往梨泰院（搭公車轉 6 號線抓 45–50 分，或直接叫車）！'
+            route: '15:00 步行至鐘路三街站，搭 1 號線往東大門，從東大門站 2 號出口附近轉 종로03 往駱山公園（낙산공원）。',
+            desc: '拍城郭與首爾全景。16:50 開始往山頂公車站走。',
+            tip: '17:00 在 낙산공원（01506）等 종로03 下山。'
           },
           {
             id: 'd3-6',
-            time: '18:30',
-            tag: '核心晚餐',
+            time: '18:30–20:00',
+            tag: '待確認',
             tagClass: 'tag-fixed',
             imgTagClass: 'tag-img-fixed',
             img: 'pig_restaurant_real.jpg',
@@ -1488,7 +1496,7 @@ Chinese/English interpreter preferred.</div>
             transitOrigin: 'Naksan Park, 41 Naksan-gil, Jongno-gu, Seoul',
             naverQuery: '돼지래스토랑 이태원동 128-19',
             mapsUrlDirect: 'https://maps.app.goo.gl/bBL5rEed7svwh1Mm7',
-            route: '17:25 從駱山出發 → 6 號線梨泰院站（或計程車）｜飯後搭 6 號線轉 2 號線回九老',
+            route: '종로03 到 쌍용아파트입구·창신역（01569），轉 6 號線往鷹岩方向至梨泰院站。飯後搭 6 號線到合井轉 2 號線回九老。',
             desc: 'Google 5.0 滿分！全程代烤多汁熟成烤豬肉＋泡菜鍋（兩人約 HK$240–360）。',
             tip: '本店電話：010-5170-8070（二店在旁邊：보광로59길 14）。點「查這段搭車路線」可直接看駱山 → 梨泰院即時公車地鐵！'
           }
@@ -1501,18 +1509,18 @@ Chinese/English interpreter preferred.</div>
         isoDate: '2026-12-21',
         weekday: '一',
         title: '聖水洞潮流美食咖啡・西區收官大餐',
-        subtitle: '全線 2 號線免換乘｜週一避開人潮逛聖水，21:30 回房從容打包',
+        subtitle: '10:00 離開九老 • 16:30 從聖水出發 • 20:00 回程',
         mapPins: [
-          { label: '🚇 聖水站', query: 'Seongsu Station Seoul', kr: '성수역', note: '2 號線九老直達約 40 分' },
+          { label: '🚇 聖水站', query: 'Seongsu Station Seoul', kr: '성수역', note: '九老直達連步行預留 75 分' },
           { label: '🍲 能洞水芹菜', query: 'Neungdong Minari Seongsu Seoul', kr: '능동미나리 성수점', note: '水芹菜牛骨湯飯（先看 Catchtable）' },
           { label: '🍲 祖傳三代排骨湯', query: 'Somunnan Seongsu Gamjatang Seoul', kr: '소문난 성수 감자탕', note: '聖水地標級熱鍋' },
           { label: '🥐 自然島鹽麵包', query: 'Jayeondo Salt Bread Seongsu Seoul', kr: '자연도소금빵 성수', note: '現烤法國奶油鹽麵包' },
-          { label: '🦀 真味食堂醬油蟹', query: 'Jinmi Sikdang Mapo Seoul', kr: '진미식당 마포', note: '孔德站／兒嶺站，週一有開（需預約）' },
-          { label: '🐟 風川炭火烤鰻魚', query: 'Pungcheon Jangeo Yeonnam Seoul', kr: '풍천장어 연남동', note: '弘大延南洞，吃完 2 號線 18 分回飯店' }
+          { label: '🦀 真味食堂醬油蟹', query: 'Jinmi Sikdang Mapo Seoul', kr: '진미식당 마포', note: '兒嶺站，未訂到' },
+          { label: '🐟 風川炭火烤鰻魚', query: 'Pungcheon Jangeo Yeonnam Seoul', kr: '풍천장어 연남동', note: '弘大延南洞，吃完 2 號線回飯店預留 45 分' }
         ],
         alert: {
           type: 'info',
-          text: '🧳 明天 05:05 就要退房出發往機場！今晚 21:30 前搭 2 號線回飯店完成行李打包、整理所有退稅單、向櫃檯預約或確認明早送機。'
+          text: '真味食堂未訂到。16:30 前若未收到確認就去延南洞。今晚確認隔天 6004 班次、站牌與航廈。'
         },
         stops: [
           {
@@ -1526,7 +1534,7 @@ Chinese/English interpreter preferred.</div>
             mapQuery: 'Seongsu Station Seoul',
             transitOrigin: 'Guro Digital Complex Station Seoul',
             naverQuery: '성수역',
-            route: '10:15 出發｜地鐵 2 號線「九老數碼園區站」直達「聖水站」（免換乘約 40 分）',
+            route: '10:00 出發，搭 2 號線往新林、江南方向至聖水，不用轉車。預留 75 分鐘到餐廳。',
             desc: '週一平日大幅避開週末排隊潮！建議先打開 Catchtable 看能洞水芹菜候位狀況。',
             options: [
               {
@@ -1557,52 +1565,52 @@ Chinese/English interpreter preferred.</div>
             mapQuery: 'Jayeondo Salt Bread Seongsu Seoul',
             naverQuery: '자연도소금빵 성수',
             desc: '必買剛出爐「自然島鹽麵包（자연도소금빵，一袋 4 顆約 ₩12,000）」、喝 Onion 聖水 / 大林倉庫 / 精品咖啡；逛 Tamburins、Nonfiction、Matin Kim、Dior 概念店。冷了就進店吹暖氣！',
-            tip: '16:45 搭地鐵 2 號線直達弘大入口站（或轉 1 站至孔德站）移回飯店西側！'
+            tip: '16:30 離開聖水商圈，按晚餐訂位狀態選路線。'
           },
           {
             id: 'd4-5',
-            time: '18:00–20:30',
+            time: '18:00–20:00',
             tag: '收官大餐',
             tagClass: 'tag-food',
             imgTagClass: 'tag-img-food',
-            img: 'ganjang_gejang.jpg',
-            title: '孔德／延南洞收官大餐 ＋ 伴手禮補齊',
-            route: '地鐵 2 號線聖水站 → 弘大入口／孔德站；飯後搭 2 號線 18 分鐘直回飯店打包',
-            desc: '週一正好是「真味食堂」有開的黃金日！也可選免搶預約的延南洞現烤炭火白鰻，吃完逛超市補齊海苔、杏仁果、餅乾。',
+            img: 'grilled_eel_kr.jpg',
+            title: '延南洞晚餐｜訂到真味才改去麻浦',
+            route: '聖水搭 2 號線往「往十里」方向至弘大入口，步行去延南洞。若已訂真味，在往十里轉 5 號線往傍花方向到兒嶺站（애오개）。',
+            desc: '20:00 開始回程，留時間打包。延南洞餐廳未訂位，若等候太久可在附近用餐。',
             options: [
               {
-                name: '方案 A：真味食堂 醬油蟹（진미식당・孔德站）',
+                name: '候補｜真味食堂（未訂到，兒嶺站）',
                 meta: '必比登頂尖醬油蟹，週一營業但須提前訂位｜兩人約 HK$520–620',
                 krCopy: '진미식당 마포',
                 mapQuery: 'Jinmi Sikdang Mapo Seoul',
                 img: 'ganjang_gejang.jpg'
               },
               {
-                name: '方案 B：延南洞 風川炭火烤鰻魚（풍천장어）',
-                meta: '外酥內嫩厚切淡水白鰻專人現烤，免搶預約｜兩人約 HK$420–560',
+                name: '主選｜延南洞風川炭火烤鰻魚',
+                meta: '外酥內嫩厚切淡水白鰻專人現烤，現場候位｜兩人約 HK$420–560',
                 krCopy: '풍천장어 연남동',
                 mapQuery: 'Pungcheon Jangeo Yeonnam Seoul',
                 img: 'grilled_eel_kr.jpg'
               },
-              {
-                name: '方案 C：弘大 / 延南洞韓牛烤肉 或 金豬食堂',
-                meta: '金豬食堂須用 Catchtable 排隊',
-                krCopy: '금돼지식당',
-                mapQuery: 'Geumdwaeji Sikdang Seoul'
-              }
+
+
+
+
+
+
             ]
           },
           {
             id: 'd4-6',
-            time: '21:00–22:30',
+            time: '21:00–22:00',
             tag: '打包早睡',
             tagClass: 'tag-fixed',
             imgTagClass: 'tag-img-fixed',
-            title: '回飯店打包・整理退稅單・確認明早 05:05 往機場交通',
+            title: '回飯店打包・整理退稅單・確認明早 04:05 往機場交通',
             mapQuery: HOTEL_DEST,
             transitOrigin: 'Hongik Univ Station Seoul',
             naverQuery: '포포인츠 바이 쉐라톤 조선 서울 구로',
-            route: '地鐵 2 號線弘大入口 → 九老數碼園區（約 18 分）',
+            route: '弘大入口搭 2 號線往合井、大林方向。若從兒嶺出發，搭 5 號線到永登浦區廳轉 2 號線往大林。',
             desc: '液體與剪刀放託運、護照與退稅收據放隨身包，向櫃檯確認 6004 巴士首班時刻或清晨送機。'
           }
         ]
@@ -1614,19 +1622,19 @@ Chinese/English interpreter preferred.</div>
         isoDate: '2026-12-22',
         weekday: '二',
         title: '清晨往仁川機場 T1 → 返抵澳門',
-        subtitle: '05:05 退房出發｜退稅＋買仁川限定「안녕 奶油夾心餅乾」',
+        subtitle: '暫按 08:30 航班 • 04:05 離店 • 04:38 機場巴士',
         mapPins: [
           { label: '✈️ 仁川機場 T1', query: 'Incheon International Airport Terminal 1', kr: '인천국제공항 제1여객터미널', note: '澳門航空 T1 報到＆電子退稅' },
-          { label: '🏨 九老福朋飯店', query: 'Four Points by Sheraton Josun Seoul Guro', kr: '포포인츠 바이 쉐라톤 조선 서울 구로', note: '05:05 退房出發（飯店旁有 6004 站牌）' }
+          { label: '🏨 九老福朋飯店', query: 'Four Points by Sheraton Josun Seoul Guro', kr: '포포인츠 바이 쉐라톤 조선 서울 구로', note: '04:05 出發步行往 17752 站' },
         ],
         alert: {
           type: 'danger',
-          text: '✈️ 若 NX825 起飛時間微調為 07:50，出發時間請提早至 04:40！若搭 6004 機場巴士請前一晚先向櫃檯確認清晨首班時間。'
+          text: '先核對機票。若航班提前、首班車變動或航空公司要求更早到場，請前晚安排提前送機，勿等下一班。'
         },
         stops: [
           {
             id: 'd5-2',
-            time: '05:05–06:05',
+            time: '04:05–06:10',
             tag: '前往機場',
             tagClass: 'tag-fixed',
             imgTagClass: 'tag-img-fixed',
@@ -1637,12 +1645,12 @@ Chinese/English interpreter preferred.</div>
             mapQuery: 'Incheon International Airport Terminal 1',
             transitOrigin: HOTEL_DEST,
             naverQuery: '인천국제공항 제1여객터미널',
-            route: '6004 機場巴士（約 75–90 分，₩17,000）或計程車／送機（約 55 分，₩55,000–₩75,000）',
-            desc: '04:30 起床最後檢查護照、房卡與退稅收據；清晨氣溫極低，搭車直達 T1 出境大廳。'
+            route: '04:05 退房後步行至九老樂天城市酒店站（롯데시티호텔구로，17752），04:25 前到站。參考首班 04:38，至 T1 約 90 分鐘。',
+            desc: '03:40 起床。確認車頭往仁川機場，勿在對向 17751 等車。若無法上車，立即改搭的士。'
           },
           {
             id: 'd5-3',
-            time: '06:10–08:10',
+            time: '06:10–07:45',
             tag: '退稅＆伴手禮',
             tagClass: 'tag-food',
             imgTagClass: 'tag-img-food',
@@ -1657,7 +1665,7 @@ Chinese/English interpreter preferred.</div>
             tagClass: 'tag-move',
             imgTagClass: 'tag-img-move',
             title: '仁川 T1（ICN）→ 澳門（MFM）',
-            route: '澳門航空 NX825（時差減 1 小時）',
+            route: '暫按澳門航空 NX825，07:45 前到登機口，以登機證為準。抵澳時間為澳門當地時間。',
             desc: '平安返抵澳門，圓滿結束首爾冬日美食與醫美之旅！'
           }
         ]
@@ -1668,22 +1676,22 @@ Chinese/English interpreter preferred.</div>
       { day: '住宿基地（隨時回飯店）', zh: '首爾九老福朋喜來登酒店 (Four Points Guro)', krName: '포포인츠 바이 쉐라톤 조선 서울 구로', krAddr: '서울특별시 구로구 디지털로32길 72', mapQuery: HOTEL_DEST, note: '近地鐵 2 號線「九老數碼園區站」' },
       { day: 'Day 2（12/19 09:30）', zh: 'VandS Clinic 明洞本店', krName: '밴스의원 명동점', krAddr: '서울 중구 남대문로 90 (을지로입구역 6번출구 1분)', mapQuery: 'VandS Clinic Myeongdong Seoul', note: '乙支路入口站 6 號出口旁' },
       { day: 'Day 2（12/19 傍晚）', zh: '忠武路 01A 公車站（往南山首爾塔）', krName: '충무로역 2번출구 대한극장 앞 (01A 버스)', krAddr: '서울 중구 퇴계로 212', mapQuery: 'Chungmuro Station Exit 2 Seoul', note: '搭 01A 暖氣公車直上南山山頂' },
-      { day: 'Day 2（12/19 19:15）', zh: '韓瓦談 漢南本店（熟成韓牛）', krName: '한와담 한남본점', krAddr: '서울 용산구 독서당로 65-1 2층', mapQuery: 'Hanwadam Hannam, 65-1 Dokseodang-ro, Yongsan-gu, Seoul', note: '漢南洞 1++ 韓牛' },
+      { day: 'Day 2（12/19 19:00）', zh: '韓瓦談 漢南本店（熟成韓牛）', krName: '한와담 한남본점', krAddr: '서울 용산구 독서당로 65-1 2층', mapQuery: 'Hanwadam Hannam, 65-1 Dokseodang-ro, Yongsan-gu, Seoul', note: '漢南洞 1++ 韓牛' },
       { day: 'Day 3（12/20 11:15）', zh: '廣藏市場', krName: '광장시장', krAddr: '서울 종로구 창경궁로 88', mapQuery: 'Gwangjang Market Seoul', note: '乙支路 4 街站 4 號口步行 5 分' },
       { day: 'Day 3（12/20 13:30）', zh: 'FIKEE 獨立書店咖啡廳', krName: '파이키 (FIKEE)', krAddr: '서울 종로구 서순라길 81', mapQuery: 'FIKEE Seosulla-gil Jongno Seoul', note: '宗廟西巡邏路石牆旁' },
       { day: 'Day 3（12/20 16:00）', zh: '駱山公園（山頂展望台入口）', krName: '낙산공원 (정상 전망대 입구)', krAddr: '서울 종로구 낙산길 41', mapQuery: 'Naksan Park, 41 Naksan-gil, Jongno-gu, Seoul', note: '小區公車 종로03 終點站／計程車直上山頂' },
       { day: 'Day 3（12/20 18:30）', zh: '梨泰院 Pig Restaurant 本店', krName: '돼지래스토랑 본점', krAddr: '서울 용산구 이태원동 128-19', mapQuery: '128-19 Itaewon-dong, Yongsan-gu, Seoul', note: '6 號線梨泰院站｜電話 010-5170-8070' },
       { day: 'Day 4（12/21 白天）', zh: '聖水洞（自然島鹽麵包／能洞水芹菜）', krName: '성수동 연무장길', krAddr: '서울 성동구 연무장길 56-1', mapQuery: 'Jayeondo Salt Bread Seongsu Seoul', note: '2 號線聖水站直達' },
-      { day: 'Day 4（12/21 晚上）', zh: '孔德 真味食堂（醬油蟹）', krName: '진미식당', krAddr: '서울 마포구 마포대로 186-6', mapQuery: 'Jinmi Sikdang Mapo Seoul', note: '孔德站／兒嶺站旁，週一營業' },
+      { day: 'Day 4（12/21 晚上）', zh: '孔德 真味食堂（醬油蟹）', krName: '진미식당', krAddr: '서울 마포구 마포대로 186-6', mapQuery: 'Jinmi Sikdang Mapo Seoul', note: '兒嶺站，未訂到' },
       { day: 'Day 4（12/21 晚上）', zh: '延南洞 風川炭火烤鰻魚', krName: '풍천장어 연남점', krAddr: '서울 마포구 동교로27길 39', mapQuery: 'Pungcheon Jangeo Yeonnam Seoul', note: '2 號線弘大入口站步行可達' },
-      { day: 'Day 5（12/22 05:05）', zh: '仁川國際機場 第一航廈（T1 出境）', krName: '인천국제공항 제1여객터미널 출국장', krAddr: '인천 중구 공항로 272', mapQuery: 'Incheon International Airport Terminal 1', note: '澳門航空在 T1 出境大廳' }
+      { day: 'Day 5（12/22 04:05）', zh: '仁川國際機場 第一航廈（T1 出境）', krName: '인천국제공항 제1여객터미널 출국장', krAddr: '인천 중구 공항로 272', mapQuery: 'Incheon International Airport Terminal 1', note: '澳門航空在 T1 出境大廳' }
     ];
 
     const CHECKLISTS = {
       before: [
         { id: 'c1', text: '護照正本（放隨身包！）', note: '12/19 明洞醫美實名報到、換匯、退稅全程必帶' },
         { id: 'c2', text: '確認澳門航空去／回程實際起降時間', note: '暫抓 NX826 18:10→22:45 / NX825 08:30→11:30' },
-        { id: 'c3', text: '向 Four Points Guro 備註 Late Check-in', note: '預計 12/19 凌晨 00:30–01:00 入住，並確認 12/19–21 後三晚住宿' },
+        { id: 'c3', text: '向 Four Points Guro 備註 Late Check-in', note: '預計 12/19 凌晨 00:30–01:45 入住，並確認 12/19–21 後三晚住宿' },
         { id: 'c4', text: '開通韓國 eSIM & 備妥 T-money / WOWPASS 交通卡', note: '搭地鐵與 01A / 종로03 公車必備；另備約 ₩50,000 現金給廣藏市場' },
         { id: 'c5', text: '手機裝好：Google Maps、Naver Map、Uber、Catchtable', note: 'Naver Map 看步行與公車即時到站最準' },
         { id: 'c6', text: '確認 12/19 09:30 VandS Clinic 預約回覆', note: '英文備註已存在本頁「預約」分頁' }
@@ -1696,9 +1704,9 @@ Chinese/English interpreter preferred.</div>
       ],
       trip: [
         { id: 't1', text: '預購 12/19 南山首爾塔觀景台門票（Klook / Trip.com）', note: '免現場寒風排隊買票' },
-        { id: 't2', text: '確認 12/19 19:15 韓瓦談 漢南本店座位', note: '無位即切明洞／市廳滿足五香豬腳' },
+        { id: 't2', text: '12/19 韓瓦談 19:00 已訂 2 位', note: '17:20 下山，備好 CATCHTABLE 訂位畫面' },
         { id: 't3', text: '確認 12/20 18:30 梨泰院 Pig Restaurant 本店訂位', note: '可用 IG @pigrestaurant2 或請飯店禮賓部代打' },
-        { id: 't4', text: '12/21 晚間完成打包、整理退稅單＆確認 05:05 往機場交通', note: '液體放託運，退稅單與護照放隨身包' }
+        { id: 't4', text: '12/21 晚間完成打包、整理退稅單＆確認 04:05 往機場交通', note: '液體放託運，退稅單與護照放隨身包' }
       ]
     };
 
@@ -1805,6 +1813,50 @@ Chinese/English interpreter preferred.</div>
       return (str || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '&quot;');
     }
 
+
+    function travelPlan(day){
+      const q=i=>day.mapPins[i].query,H=HOTEL_DEST,A='Incheon International Airport Terminal 1',S='Seongsu Station Seoul',N='N Seoul Tower';
+      const legs={
+        day1:()=>[
+          ['16:00','澳門機場報到','暫按 NX826 澳門 18:10 → 仁川 22:45。航班及航廈以機票為準。'],
+          ['22:45','仁川 T1 入境','取行李後查 6004 往九老末班。若已收車，直接查看夜班車。',A,H],
+          ['00:10','翌日 · N6000 夜班車','往高速巴士客運站方向，在鹽倉站下車轉的士回九老。售罄或誤車就從機場搭的士。',A,'염창역 서울']
+        ],
+        day2:()=>[
+          ['08:15','九老 → 明洞 · 60 分','2 號線往大林，乙支路入口 6 號口出站。09:15 到診所，09:30 時段待核實。',H,q(0)],
+          ['11:30','明洞午餐 → 乙支路','步行吃蔘雞湯，13:15 換匯、購物及咖啡。',q(0),q(1),'walking'],
+          ['15:00','乙支路 → 忠武路 → 南山','步行至忠武路站 2 號口搭 01A。預留 60 分鐘到塔下。',q(2),N],
+          ['17:20','南山 → 漢南 · 80 分','01A 下山至南山圖書館，找 03168 站轉 402，於 03165 下車步行。',N,q(5)],
+          ['19:00','韓瓦談 · 已訂 2 位','目標 18:40 到漢南本店二樓，預留 20 分鐘。','',q(5)],
+          ['20:30','漢南 → 九老 · 預留 80 分','漢南站搭京義中央線往龍山，弘大入口轉 2 號線往合井。',q(5),H]
+        ],
+        day3:()=>[
+          ['10:10','九老 → 廣藏市場 · 65 分','2 號線往大林，乙支路 4 街站 4 號口步行至市場。',H,q(0)],
+          ['13:05','廣藏市場 → FIKEE · 25 分','沿宗廟外圍步行，13:30 咖啡。',q(0),q(1),'walking'],
+          ['15:00','FIKEE → 駱山 · 60 分','鐘路三街搭 1 號線至東大門，2 號口附近轉 종로03 往山頂。',q(1),q(2)],
+          ['17:00','駱山 → 梨泰院 · 75 分','종로03 至昌信站，轉 6 號線至梨泰院。18:15 抵達，18:30 烤豬待確認。',q(2),q(3)],
+          ['20:00','梨泰院 → 九老 · 60 分','6 號線到合井，轉 2 號線往大林。',q(3),H]
+        ],
+        day4:()=>[
+          ['10:00','九老 → 聖水 · 75 分','2 號線往新林、江南。11:15 午餐，13:00 起逛街。',H,q(0)],
+          ['16:30','聖水 → 延南洞 · 預留 90 分','搭 2 號線經往十里到弘大入口，步行到風川鰻魚。18:00 晚餐，現場候位。',S,q(5)],
+          ['備選','真味食堂 · 未訂到','若確認 18:00 有位，16:30 改搭 2 號線到往十里，轉 5 號線到兒嶺站。',S,q(4)],
+          ['20:00','弘大入口 → 九老 · 60 分','搭 2 號線往合井。21:00 打包，確認明早機場巴士。',q(5),H]
+        ],
+        day5:()=>[
+          ['03:40','起床、退房','暫按 NX825 08:30 起飛。前晚核對機票及巴士首班。'],
+          ['04:05','步行至 17752 站 · 20 分','04:25 前到九老樂天城市酒店站（롯데시티호텔구로），確認往機場。',H,'롯데시티호텔 구로 서울','walking'],
+          ['04:38','6004 → 仁川 T1 · 約 90 分','參考首班，預計 06:08 抵達。誤車或客滿即改搭的士。','롯데시티호텔 구로 서울',A],
+          ['06:10','報到、退稅、安檢','07:45 前到登機口，登機證要求更早則提前。'],
+          ['08:30','仁川 → 澳門','暫估澳門時間 11:30 抵達。']
+        ]
+      }[day.id]();
+      const ref={day1:['仁川機場夜班車','https://www.airport.kr/ap_en/1507/subview.do'],day2:['南山公車站序','https://www.seoultower.co.kr/en/visit/transfers'],day3:['종로03 站序','https://koreabus.app/route/11/100900010'],day5:['6004 時刻表 · 查 17752','https://airportbusguide.com/ko/routes/6004']}[day.id];
+      return `<section class="trip"><h3>出發時間與轉乘</h3><small>當地時間 · 含步行、候車的預估安排<br>點 ↗ 查路線，實際班次以當天站牌為準</small>`+legs.map(([time,label,desc,from,to,mode])=>{
+        const body=`<time>${time}</time><div><b>${label}</b><span>${desc}</span></div>`;
+        return to?`<a class="leg" target="_blank" rel="noopener" href="${gmapTransit(to,from).replace('travelmode=transit','travelmode='+(mode||'transit'))}">${body}</a>`:`<div class="leg">${body}</div>`;
+      }).join('')+(ref?`<a class="ref" href="${ref[1]}" target="_blank" rel="noopener">${ref[0]} ↗</a>`:'')+'</section>';
+    }
     function renderDayContent() {
       const container = document.getElementById('dayContent');
       const daysToRender = state.activeDay === 'all' ? DAYS : [DAYS.find(d => d.id === state.activeDay) || DAYS[0]];
@@ -1821,6 +1873,7 @@ Chinese/English interpreter preferred.</div>
           </div>
         `;
 
+        html += travelPlan(day);
         // Interactive Embedded Google Map Panel
         if (curPin) {
           html += `
