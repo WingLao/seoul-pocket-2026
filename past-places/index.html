@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>首爾 12/18–12/22 五日完整行程實景照片與交通地圖總覽</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --surface: #151c31;
+      --surface-2: #1f2947;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --purple: #a78bfa;
+      --good: #22c55e;
+      --warn: #f59e0b;
+      --bad: #ef4444;
+      --border: #2b3759;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 96px;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 25;
+      background: rgba(11, 16, 32, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+    }
+    .header-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    h1 { margin: 0; font-size: 19px; font-weight: 700; }
+    .hotel-bar { font-size: 12.5px; color: #cbd5e1; margin-top: 3px; }
+    .hotel-bar strong { color: #7dd3fc; }
+    .day-tabs { display: flex; gap: 7px; flex-wrap: wrap; }
+    .tab-btn {
+      background: var(--surface); color: var(--text); border: 1px solid var(--border);
+      border-radius: 999px; padding: 6px 13px; font-size: 12.5px; cursor: pointer;
+    }
+    .tab-btn.active { background: var(--accent); color: #0b1020; border-color: var(--accent); font-weight: 700; }
+    main { max-width: 1220px; margin: 20px auto; padding: 0 24px; }
+    .day-section { margin-bottom: 38px; }
+    .day-header {
+      display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+      gap: 8px; padding-bottom: 10px; margin-bottom: 16px; border-bottom: 2px solid var(--border);
+    }
+    .day-header h2 { margin: 0; font-size: 20px; color: #e0f2fe; }
+    .day-sub { font-size: 13px; color: var(--muted); }
+    .map-card {
+      background: var(--surface);
+      border: 1px solid #38bdf866;
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 18px;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.35);
+    }
+    .map-card-head {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 10px 16px;
+      background: rgba(56, 189, 248, 0.1);
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
+    .map-card-head strong { color: #7dd3fc; }
+    .map-img-wrap { cursor: zoom-in; background: #0f172a; }
+    .map-img-wrap img { width: 100%; height: auto; display: block; max-height: 520px; object-fit: contain; margin: 0 auto; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      overflow: hidden; display: flex; flex-direction: column; transition: transform .15s, border-color .15s;
+    }
+    .card:hover { transform: translateY(-2px); border-color: #475569; }
+    .card.state-keep { border-color: rgba(34, 197, 94, 0.55); }
+    .card.state-drop { opacity: 0.5; border-color: var(--bad); }
+    .photo-wrap { position: relative; aspect-ratio: 16 / 10; background: #020617; overflow: hidden; cursor: zoom-in; }
+    .photo-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .time-pill {
+      position: absolute; top: 10px; left: 10px; background: rgba(11, 16, 32, 0.86);
+      color: #f8fafc; border: 1px solid rgba(255,255,255,0.18); padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
+    }
+    .tag-pill { position: absolute; top: 10px; right: 10px; padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700; }
+    .tag-fixed { background: #f43f5e; color: #fff; }
+    .tag-drama { background: #a78bfa; color: #1e1b4b; }
+    .tag-food { background: #f59e0b; color: #451a03; }
+    .tag-spot { background: #22c55e; color: #052e16; }
+    .card-body { padding: 15px; display: flex; flex-direction: column; flex: 1; gap: 9px; }
+    .card-title { margin: 0; font-size: 16.5px; font-weight: 700; }
+    .route-line { font-size: 12.5px; color: #7dd3fc; }
+    .desc { margin: 0; font-size: 13.5px; color: #cbd5e1; flex: 1; }
+    .worth-box { font-size: 12.5px; background: var(--surface-2); border-left: 3px solid var(--accent); padding: 8px 10px; border-radius: 6px; color: #e2e8f0; }
+    .worth-box.drama-box { border-left-color: var(--purple); }
+    .actions { display: flex; gap: 7px; align-items: center; padding-top: 8px; border-top: 1px solid var(--border); }
+    .vote-btn {
+      flex: 1; padding: 6px 0; border-radius: 8px; border: 1px solid var(--border);
+      background: transparent; color: var(--muted); font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .vote-btn.active-keep { background: var(--good); color: #052e16; border-color: var(--good); }
+    .vote-btn.active-discuss { background: var(--warn); color: #451a03; border-color: var(--warn); }
+    .vote-btn.active-drop { background: var(--bad); color: #fff; border-color: var(--bad); }
+    .maps-link { font-size: 12.5px; color: var(--accent); text-decoration: none; white-space: nowrap; padding: 4px 6px; font-weight: 600; }
+    .maps-link:hover { text-decoration: underline; }
+    .info-card {
+      background: linear-gradient(135deg, #172038, #1c1938); border: 1px solid var(--border);
+      border-radius: 14px; padding: 16px 20px; font-size: 13.5px; color: #e2e8f0;
+    }
+    .info-card strong { color: #7dd3fc; }
+    .pinned-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+    .pinned-card {
+      background: linear-gradient(145deg, #172038, #1c1a36);
+      border: 1px solid #38bdf866;
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.35);
+    }
+    .pinned-card.clinic { border-color: #f43f5e88; }
+    .pinned-photo {
+      aspect-ratio: 16 / 8.5;
+      background: #020617;
+      overflow: hidden;
+      position: relative;
+      cursor: zoom-in;
+    }
+    .pinned-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .pinned-body { padding: 15px 17px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .pinned-body h3 { margin: 0; font-size: 17px; }
+    .pinned-meta { font-size: 13px; color: #cbd5e1; }
+    .pinned-meta strong { color: #f8fafc; }
+    .note-pre {
+      background: #0b1020; border: 1px solid var(--border); border-radius: 8px;
+      padding: 8px 10px; font-size: 12px; color: #bae6fd; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      word-break: break-word;
+    }
+    .mini-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+    .mini-btn {
+      background: var(--surface-2); color: #f8fafc; border: 1px solid #475569;
+      border-radius: 8px; padding: 6px 11px; font-size: 12px; font-weight: 600;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;
+    }
+    .mini-btn.primary { background: #f43f5e; border-color: #f43f5e; color: #fff; }
+    .mini-btn.blue { background: #0284c7; border-color: #0284c7; color: #fff; }
+    .bottom-bar {
+      position: fixed; bottom: 0; left: 0; right: 0; background: rgba(11, 16, 32, 0.96);
+      backdrop-filter: blur(12px); border-top: 1px solid var(--border); padding: 12px 24px; z-index: 30;
+    }
+    .bottom-inner { max-width: 1220px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .summary-text { font-size: 13px; color: #cbd5e1; }
+    .copy-btn { background: var(--accent); color: #0b1020; border: none; border-radius: 10px; padding: 9px 18px; font-size: 13.5px; font-weight: 700; cursor: pointer; }
+    .lightbox { position: fixed; inset: 0; background: rgba(0,0,0,0.92); display: none; align-items: center; justify-content: center; z-index: 50; padding: 24px; cursor: zoom-out; }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 94vw; max-height: 88vh; border-radius: 12px; }
+    .lightbox-cap { position: fixed; bottom: 18px; color: #fff; background: rgba(11,16,32,0.9); padding: 8px 16px; border-radius: 999px; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <div style="max-width:1220px;margin:0 auto;padding:14px 24px 0;">
+    <a href="../" style="display:inline-block;padding:9px 16px;border-radius:999px;border:1px solid #2b3759;background:#151c31;color:#38bdf8;font-weight:700;font-size:14px;text-decoration:none;">← 返回首爾隨身手冊</a>
+  </div>
+  <header>
+    <div class="header-inner">
+      <div>
+        <h1>🇰🇷 首爾 12/18–12/22 完整五日行程：Google Maps 交通圖 ＆ 景點美食實拍</h1>
+        <div class="hotel-bar">
+          🏨 <strong>12/18 晚確認住宿：</strong>Four Points by Sheraton Seoul, Guro（72, Digital-ro 32-gil, Guro-gu, Seoul 08393）｜已加入 <strong>人蔘雞湯</strong> ＋ 每日交通動線與地圖
+        </div>
+      </div>
+      <div class="day-tabs">
+        <button class="tab-btn active" onclick="filterDay('all', this)">全部 5 天</button>
+        <button class="tab-btn" onclick="filterDay('day1', this)">Day 1 (12/18)</button>
+        <button class="tab-btn" onclick="filterDay('day2', this)">Day 2 (12/19)</button>
+        <button class="tab-btn" onclick="filterDay('day3', this)">Day 3 (12/20)</button>
+        <button class="tab-btn" onclick="filterDay('day4', this)">Day 4 (12/21)</button>
+        <button class="tab-btn" onclick="filterDay('day5', this)">Day 5 (12/22)</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="pinned-grid">
+      <article class="pinned-card">
+        <div class="pinned-photo" onclick="openLightbox('photos_20261209/four_points_guro.jpg', 'Four Points by Sheraton Josun, Seoul Guro')">
+          <img src="photos_20261209/four_points_guro.jpg" alt="Four Points by Sheraton Seoul, Guro" />
+          <span class="time-pill">🏨 12/18 晚已確認住宿</span>
+          <span class="tag-pill tag-spot">地鐵 2 號線步行 2 分</span>
+        </div>
+        <div class="pinned-body">
+          <h3>Four Points by Sheraton Josun, Seoul Guro（首爾九老福朋喜來登酒店）</h3>
+          <div class="pinned-meta">
+            <div><strong>英文地址：</strong>72, Digital-ro 32-gil, Guro-gu, Seoul, South Korea 08393</div>
+            <div><strong>韓文地址（給司機看）：</strong>서울 구로구 디지털로32길 72 포포인츠 바이 쉐라톤 구로</div>
+            <div><strong>交通優勢：</strong>2 號線「九老數碼園區站」免換乘直達明洞／廣藏市場／聖水／弘大；6004 機場巴士停靠旁。</div>
+          </div>
+          <div class="mini-actions">
+            <button class="mini-btn blue" onclick="copyText('서울 구로구 디지털로32길 72 포포인츠 바이 쉐라톤 구로 (Four Points by Sheraton Seoul, Guro)', this)">📋 複製韓文地址給司機</button>
+            <a class="mini-btn" href="https://www.google.com/maps/search/?api=1&query=72+Digital-ro+32-gil+Guro-gu+Seoul+08393" target="_blank">📍 Google Maps ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="pinned-card clinic">
+        <div class="pinned-photo" onclick="openLightbox('photos_20261209/vands_clinic_myeongdong.jpg', 'VandS Clinic 明洞本店（本思醫院）')">
+          <img src="photos_20261209/vands_clinic_myeongdong.jpg" alt="VandS Clinic Myeongdong Main" />
+          <span class="time-pill">💉 12/19（六）09:30</span>
+          <span class="tag-pill tag-fixed">固定醫美・必帶護照正本</span>
+        </div>
+        <div class="pinned-body">
+          <h3>VandS Clinic 明洞本店（本思醫院）</h3>
+          <div class="pinned-meta">
+            <div><strong>地點：</strong>Semicolon Myeongdong 11F, 90 Namdaemun-ro（2 號線「乙支路入口站 6 號口」走 1 分）</div>
+            <div><strong>出發：</strong>08:40–08:45 自 Four Points 九老搭 2 號線直達｜<strong>預估含稅：</strong>₩143,000–₩176,000（約 HK$845–$1,038，無退稅）</div>
+            <div><strong>項目：</strong>Botox（眼周＋眉間）＋ Shurink Universe 300 發（下臉拉提、避開消脂模式）</div>
+          </div>
+          <div class="note-pre">1. Korean Wrinkle Botox: Eye area &amp; Glabella (2 areas) 2. Shurink Universe 300 shots (Lower face lifting only, please avoid cheek fat-melting mode) Chinese/English interpreter preferred.</div>
+          <div class="mini-actions">
+            <a class="mini-btn primary" href="https://myeongdongen.vandsclinic.co.kr/web/reservation" target="_blank">🔗 前往官網預約表單 ↗</a>
+            <button class="mini-btn" onclick="copyText('1. Korean Wrinkle Botox: Eye area & Glabella (2 areas) 2. Shurink Universe 300 shots (Lower face lifting only, please avoid cheek fat-melting mode) Chinese/English interpreter preferred.', this)">📋 複製英文備註欄</button>
+            <a class="mini-btn" href="https://www.google.com/maps/search/?api=1&query=VandS+Clinic+Myeongdong+Seoul" target="_blank">📍 地圖 ↗</a>
+          </div>
+        </div>
+      </article>
+    </section>
+    <div id="content"></div>
+  </main>
+
+  <div class="bottom-bar">
+    <div class="bottom-inner">
+      <div class="summary-text" id="summaryText"></div>
+      <button class="copy-btn" onclick="copySelection()">📋 複製我對各站的保留／刪改意見</button>
+    </div>
+  </div>
+
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <img id="lbImg" src="" alt="" />
+    <div class="lightbox-cap" id="lbCap"></div>
+  </div>
+
+  <script>
+    const DAYS = [
+      {
+        id: "day1",
+        title: "Day 1｜12/18（五）｜澳門 → 仁川 T1 → Four Points 九老入住",
+        sub: "暫抓澳門航空 NX826（18:10→22:45 抵仁川 T1）｜深夜直達飯店免拖行李換車",
+        mapImg: "GoogleMap Photo/Day1_仁川機場到九老福朋_交通路線圖.png",
+        mapLabel: "🗺️ Day 1 & Day 5 Google Maps 交通路線：仁川機場 T1 ↔ Four Points 九老（計程車約 55 分）",
+        mapUrl: "https://www.google.com/maps/dir/Incheon+International+Airport+Terminal+1/Four+Points+by+Sheraton+Josun,+Seoul+Guro",
+        stops: [
+          {
+            id: "d1_hotel",
+            time: "23:45–00:45",
+            tag: "🏨 已確認飯店",
+            tagClass: "tag-fixed",
+            title: "入住：Four Points by Sheraton Seoul, Guro（首爾九老福朋喜來登）",
+            route: "🚕 仁川 T1 → 飯店計程車約 55 分（72, Digital-ro 32-gil, Guro-gu, Seoul 08393）",
+            img: "photos_20261209/four_points_guro.jpg",
+            desc: "12/18 晚確認住宿！步行 2 分鐘即達地鐵 2 號線「九老數碼園區站」，免換乘直達明洞醫美、廣藏市場、聖水與弘大（深夜抵達建議先備註 Late Check-in）。",
+            worth: "✅ 值得度：滿分起點！末班 6004 巴士約 23:04 難趕上，直接叫 Uber／Kakao T 或預訂接機最溫暖省力。",
+            maps: "https://www.google.com/maps/search/?api=1&query=72+Digital-ro+32-gil+Guro-gu+Seoul+08393"
+          },
+          {
+            id: "d1_supper",
+            time: "00:45–01:30",
+            tag: "🍲 飯店旁宵夜",
+            tagClass: "tag-food",
+            title: "九老「깔깔거리」美食街宵夜：清燉牛骨湯（동남집）或便利商店熱食",
+            route: "🚶 飯店步行 3 分鐘即達超熱鬧在地美食街",
+            img: "photos_20261209/seoul_gomtang.jpg",
+            desc: "抵達第一晚零下氣溫，走路 3 分鐘就能喝碗清甜熱牛骨湯飯暖胃（或買便利商店魚板湯＋香蕉牛奶），不喝酒不水腫、早睡迎接隔天 09:30 醫美！",
+            worth: "✅ 選配放鬆站：看班機實際抵達時間決定要不要吃。",
+            maps: "https://www.google.com/maps/search/?api=1&query=Dongnamjib+Guro+Digital+Complex+Seoul"
+          }
+        ]
+      },
+      {
+        id: "day2",
+        title: "Day 2｜12/19（六）｜明洞醫美、乙支路、南山首爾塔與明洞冬夜",
+        sub: "下南山後逛明洞；19:15 漢南洞韓瓦談（待訂），或留在明洞／市廳用餐。",
+        mapLabel: "🗺️ 九老 → 明洞 → 乙支路 → 南山首爾塔 → 明洞 → 漢南洞（韓瓦談待訂）",
+        mapUrl: "https://www.google.com/maps/dir/?api=1&origin=Myeongdong+Station%2C+Seoul&destination=Hanwadam+Hannam%2C+65-1+Dokseodang-ro%2C+Yongsan-gu%2C+Seoul&travelmode=driving",
+        mapLinkText: "明洞 → 韓瓦談 ↗",
+        stops: [
+          {
+            id: "d2_vands_clinic",
+            time: "09:30–11:30",
+            tag: "💉 固定醫美",
+            tagClass: "tag-fixed",
+            title: "VandS Clinic 明洞本店（本思醫院）— 肉毒＋Shurink Universe 300 發",
+            route: "🚇 08:40 飯店搭 2 號線直達「乙支路入口站 6 號口」步行 1 分（Semicolon 11F）",
+            img: "photos_20261209/vands_clinic_myeongdong.jpg",
+            desc: "項目：韓製皺紋肉毒（眼周＋眉間）＋ Shurink Universe 300 發（下臉拉提、避開消脂模式），備註中／英文翻譯。預估含稅 ₩143,000–₩176,000（約 HK$845–$1,038，無退稅）。",
+            worth: "🛂 必帶護照正本！點頁面最上方紅色按鈕即可直達預約表單＋一鍵複製英文備註欄；術後一週避開汗蒸幕與過量飲酒。",
+            maps: "https://www.google.com/maps/search/?api=1&query=VandS+Clinic+Myeongdong+Seoul"
+          },
+          {
+            id: "d2_samgyetang",
+            time: "11:45–13:15",
+            tag: "🍲 人蔘雞湯午餐",
+            tagClass: "tag-food",
+            title: "午餐首選：高峰蔘雞湯（明洞走 5 分）或 高麗蔘雞湯（市廳必比登）",
+            route: "🚶 從 VandS 診所走路 5 分直達高峰蔘雞湯（或走 10 分至高麗蔘雞湯）",
+            img: "photos_20261209/samgyetang.jpg",
+            desc: "①【濃郁派】高峰蔘雞湯 明洞店（고봉삼계탕）：桑黃＋藥水熬出金黃濃稠雞湯，離診所最近！②【清甜必比登派】高麗蔘雞湯 市廳總店（고려삼계탕）：1960 年老店、連年米其林必比登！",
+            worth: "🔥 12 月＆醫美後神級首選！滾燙人蔘糯米雞湯溫補暖身、零油煙超好入口（附贈人蔘酒因醫美術後建議先不喝）；想吃麵也可備選旁邊「明洞餃子」。",
+            maps: "https://www.google.com/maps/search/?api=1&query=Gobong+Samgyetang+Myeongdong+Seoul"
+          },
+          {
+            id: "d2_kyoja",
+            time: "午餐備選",
+            tag: "🥟 必比登備選",
+            tagClass: "tag-food",
+            title: "明洞餃子（명동교자）刀削麵 ＋ 蒸餃（若人蔘雞改排他餐）",
+            route: "🚶 明洞核心步行 5 分鐘，翻桌極快",
+            img: "photos_20261209/myeongdong_kyoja.jpg",
+            desc: "米其林必比登常勝軍，濃郁蒜香雞湯刀削麵配鮮肉蒸餃與辣蒜泡菜，如果中午吃蔘雞湯吃不下，也可以傍晚當點心或換這家。",
+            worth: "✅ 值得度：⭐⭐⭐⭐☆ 與高峰蔘雞湯步行僅 3 分鐘，現場看心情決定吃哪一碗！",
+            maps: "https://www.google.com/maps/search/?api=1&query=Myeongdong+Kyoja+Main+Store+Seoul"
+          },
+          {
+            id: "d2_euljiro",
+            time: "13:30–15:45",
+            tag: "🎬 大都市的愛情法",
+            tagClass: "tag-drama",
+            title: "明洞換匯採買 ＋ 🎬 乙支路 3 街復古巷弄咖啡",
+            route: "🚶 明洞大使館換匯＋Olive Young 後步行約 10 分鐘即達乙支路 3 街",
+            img: "photos_20261209/ikseon_dong.jpg",
+            desc: "《大都市的愛情法》呈現首爾老城復古感與青年孤獨氛圍的巷弄！藏滿老印刷廠二樓改建的超酷烘豆咖啡館，醫美完先坐室內吹暖氣。",
+            worth: "🎬 值得度：⭐⭐⭐⭐☆ 全室內暖氣喝咖啡，與明洞黏在一起零繞路。",
+            drama: true,
+            maps: "https://www.google.com/maps/search/?api=1&query=Euljiro+3-ga+Cafe+Alley+Seoul"
+          },
+          {
+            id: "d2_namsan",
+            time: "15:45–17:35",
+            tag: "🎬 大都市的愛情法",
+            tagClass: "tag-drama",
+            title: "🎬 南山首爾塔（日落＋百萬夜景）→ 下山順逛明洞冬夜街景",
+            route: "🚌 忠武路站 2 號口搭「01A 暖氣公車」15 分直上山頂（免排寒風纜車！）",
+            img: "photos_20261209/n_seoul_tower.jpg",
+            desc: "12 月首爾 17:15 就日落、17:35 全城點燈！提早 15 分鐘上山一次收齊夕陽＋百萬夜景，約 17:35 開始下山，回到明洞後按到達時間逛冬夜街景。",
+            worth: "❄️ 12 月注意：山頂室外體感常 -8 至 -10°C，務必戴手套毛帽＋線上預購觀景台門票躲室內看景！",
+            drama: true,
+            maps: "https://www.google.com/maps/search/?api=1&query=N+Seoul+Tower+Seoul"
+          },
+          {
+            id: "d2_hanwadam",
+            time: "19:15（待訂）",
+            tag: "🎬 韓牛晚餐・待訂",
+            tagClass: "tag-food",
+            title: "🎬 漢南洞「韓瓦談（한와담 한남본점）」低溫熟成韓牛",
+            route: "🚕 下南山後逛明洞冬夜，約 18:30–18:40 從明洞叫車前往漢南洞；車程按當晚路況。",
+            img: "photos_20261209/hanwoo_bbq.jpg",
+            desc: "漢南本店：서울 용산구 독서당로 65-1 2층。原排 12/20 的熟成韓牛移到 12/19，19:15 為建議時段。",
+            worth: "待確認訂位；若客滿或想早點回飯店，可留在明洞吃晚餐，或到市廳吃滿足五香豬腳後搭 2 號線回九老。",
+            drama: true,
+            maps: "https://www.google.com/maps/search/?api=1&query=Hanwadam+Hannam+Seoul"
+          }
+        ]
+      },
+      {
+        id: "day3",
+        title: "Day 3｜12/20（日）｜廣藏市場、FIKEE、駱山公園與 18:30 Pig Restaurant",
+        sub: "10:30 從九老出發；17:25 開始叫車，17:30 從駱山公園直往梨泰院。",
+        mapLabel: "🗺️ 九老 → 廣藏市場 → FIKEE → 駱山公園 → 梨泰院 Pig Restaurant（18:30）",
+        mapUrl: "https://www.google.com/maps/dir/?api=1&origin=Naksan+Park%2C+41+Naksan-gil%2C+Jongno-gu%2C+Seoul&destination=Pig+Restaurant%2C+128-19+Itaewon-dong%2C+Yongsan-gu%2C+Seoul&travelmode=driving",
+        mapLinkText: "駱山公園 → Pig Restaurant ↗",
+        stops: [
+          {
+            id: "d3_gwangjang",
+            time: "11:15–13:15",
+            tag: "🥟 經典熱食市場",
+            tagClass: "tag-food",
+            title: "廣藏市場（順熙家綠豆煎餅・富村生牛肉・故鄉刀削麵）",
+            route: "🚇 地鐵 2 號線直達「乙支路 4 街站 4 號口」步行 5 分（免換乘！）",
+            img: "photos_20261209/bindaetteok_yukhoe.jpg",
+            desc: "冷天坐進熱氣騰騰的市場吃現煎酥脆綠豆煎餅、米其林必比登「富村生牛肉配水梨」、滾燙手工刀削麵與麻藥紫菜飯捲（備約 ₩50,000 現金）。",
+            worth: "✅ 12 月超值：冬天吃現炸熱煎餅＋熱湯比夏天爽十倍！有雨棚但無暖氣，吃 1.5 小時剛好。",
+            maps: "https://www.google.com/maps/search/?api=1&query=Gwangjang+Market+Seoul"
+          },
+          {
+            id: "d3_fikee",
+            time: "13:30–15:45",
+            tag: "🎬 大都市的愛情法",
+            tagClass: "tag-drama",
+            title: "🎬 鐘路西巡邏路「FIKEE（파이키）」獨立書店咖啡廳",
+            route: "🚶 從廣藏市場散步約 10 分鐘即達宗廟石牆旁（西巡邏路 81）",
+            img: "photos_20261209/seosullagil_jongmyo.jpg",
+            desc: "《大都市的愛情法》取景書屋咖啡館！窗外就是古色古香的宗廟石牆路，室內極有文藝靜謐氣息，喝咖啡翻書徹底暖身消化。",
+            worth: "🎬 值得度：⭐⭐⭐⭐⭐ 全室內暖氣、零繞路、免費避寒兼劇迷踩點，滿分銜接！",
+            drama: true,
+            maps: "https://www.google.com/maps/search/?api=1&query=FIKEE+Seosulla-gil+Jongno+Seoul"
+          },
+          {
+            id: "d3_naksan",
+            time: "16:15–17:25",
+            tag: "🎬 第 5 集告白聖地",
+            tagClass: "tag-drama",
+            title: "🎬 駱山公園城郭路（낙산공원）— 高煐×奎浩告白名場面",
+            route: "🚕 從 FIKEE 搭計程車 12 分鐘直上山頂入口（約 ₩8,000，完全不爬陡坡！）",
+            img: "photos_20261209/naksan_park.jpg",
+            desc: "《大都市的愛情法》第 5 集高煐（南潤壽）與奎浩（陳浩恩）靠著古老灰色城郭傾吐心意、坦白並接納「凱莉」的最神轉折聖地！",
+            worth: "🎬 值得度：⭐⭐⭐⭐☆ 16:30 起拍黃昏城郭，17:20 往可停靠的上車點走，17:25 開始叫車。",
+            drama: true,
+            maps: "https://www.google.com/maps/search/?api=1&query=Naksan+Park+Seoul"
+          },
+          {
+            id: "d3_pig_restaurant",
+            time: "18:30",
+            tag: "🐷 優先必吃 5.0★",
+            tagClass: "tag-fixed",
+            title: "🐷 梨泰院「Pig Restaurant（돼지래스토랑）」5.0 滿分熟成烤豬肉",
+            route: "🚕 17:25 開始叫車，目標 17:30 從駱山公園上車，約 18:15–18:20 抵達梨泰院。",
+            img: "photos_20261209/pig_restaurant_real.jpg",
+            desc: "本店上車目的地：서울 용산구 이태원동 128-19。熟成烤豬肉搭配泡菜鍋，用餐後可直接叫車回飯店。",
+            worth: "12/20（日）18:30。17:30 是上車目標，預留等車與週日晚間路況；若叫車需時，提早結束城郭散步。",
+            maps: "https://maps.app.goo.gl/bBL5rEed7svwh1Mm7"
+          }
+        ]
+      },
+      {
+        id: "day4",
+        title: "Day 4｜12/21（一）｜2 號線直達日：聖水洞潮流美食咖啡 ＋ 西區收官大餐",
+        sub: "週一平日逛聖水洞避開週末地獄排隊！全程靠 2 號線免換乘直達",
+        mapImg: "GoogleMap Photo/Day4_聖水洞_孔德真味食堂_延南洞烤鰻魚_交通路線圖.png",
+        mapLabel: "🗺️ Day 4 Google Maps 交通路線：九老 → 2 號線直達聖水洞 → 2 號線回孔德／延南洞 → 18 分回飯店",
+        mapUrl: "https://www.google.com/maps/dir/Four+Points+by+Sheraton+Josun,+Seoul+Guro/Seongsu+Station/Yeonnam-dong+Seoul",
+        stops: [
+          {
+            id: "d4_seongsu_lunch",
+            time: "11:15–12:45",
+            tag: "🍲 聖水冬日熱湯",
+            tagClass: "tag-food",
+            title: "聖水洞午餐：祖傳三代馬鈴薯排骨湯 或 能洞水芹菜牛骨湯",
+            route: "🚇 地鐵 2 號線從九老直達「聖水站」（約 40 分，免換乘）",
+            img: "photos_20261209/gamjatang_seoul.jpg",
+            desc: "二選一都超強：①「祖傳三代馬鈴薯排骨湯」大骨燉到一夾即化配紫蘇粉熱鍋＋炒飯；②「能洞水芹菜聖水店」超火清香水芹菜牛骨湯飯＋生牛肉拌飯。",
+            worth: "✅ 12 月必吃：寒冬來一鍋熱滾滾排骨湯或牛骨湯，身體直接熱起來！",
+            maps: "https://www.google.com/maps/search/?api=1&query=Somunnan+Seongsu+Gamjatang+Seoul"
+          },
+          {
+            id: "d4_seongsu_walk",
+            time: "13:00–16:30",
+            tag: "🥐 潮流咖啡選物",
+            tagClass: "tag-spot",
+            title: "聖水洞鹽麵包・精品咖啡・香氛選物慢逛",
+            route: "🚶 聖水洞步行核心圈（店家極密，冷了隨時進店吹暖氣）",
+            img: "photos_20261209/seongsu_dong.jpg",
+            desc: "剛出爐的「自然島鹽麵包」、Onion 聖水／大林倉庫咖啡、Tamburins、Nonfiction、Dior 概念店與各大潮流快閃店，週一平日逛起來極舒服！",
+            worth: "✅ 值得度：⭐⭐⭐⭐⭐ 美食甜點＋潮流逛街首爾第一名，冬天躲室內咖啡廳最享受。",
+            maps: "https://www.google.com/maps/search/?api=1&query=Seongsu-dong+Cafe+Street+Seoul"
+          },
+          {
+            id: "d4_dinner_crab",
+            time: "18:00–20:30",
+            tag: "🦀 收官大餐選項 A",
+            tagClass: "tag-food",
+            title: "孔德站「真味食堂（진미식당）」米其林必比登醬油蟹",
+            route: "🚇 2 號線回西區轉 1 站至孔德站（週一平日有營業！）",
+            img: "photos_20261209/ganjang_gejang.jpg",
+            desc: "首爾公認神級「白飯小偷」醬油蟹套餐，滿嘴鮮甜蟹膏配熱白飯海苔！因為週日常公休，星期一是您整趟最有機會吃到的黃金日。",
+            worth: "⚠️ 需提前數週透過飯店電話預約！若不想搶預約，直接選下方選項 B「延南洞炭火烤鰻魚」。",
+            maps: "https://www.google.com/maps/search/?api=1&query=Jinmi+Sikdang+Mapo+Seoul"
+          },
+          {
+            id: "d4_dinner_eel",
+            time: "18:00–20:30",
+            tag: "🔥 收官大餐選項 B",
+            tagClass: "tag-food",
+            title: "弘大延南洞「風川鰻魚（풍천장어）」炭火現烤白鰻",
+            route: "🚇 2 號線直達「弘大入口站」，吃完回九老飯店只要 18 分鐘！",
+            img: "photos_20261209/grilled_eel_kr.jpg",
+            desc: "專人炭火現烤厚切淡水白鰻到外皮酥脆焦香，包紫蘇葉＋薑絲沾特製醬汁超銷魂！免超早搶訂也能吃到的壓軸大餐，吃完順便在延南洞掃伴手禮。",
+            worth: "✅ 值得度：⭐⭐⭐⭐⭐ 離飯店超近、21:15 從容回房打包行李！",
+            maps: "https://www.google.com/maps/search/?api=1&query=Pungcheon+Jangeo+Yeonnam+Seoul"
+          }
+        ]
+      },
+      {
+        id: "day5",
+        title: "Day 5｜12/22（二）｜清晨往仁川機場 T1 → 澳門航空返抵澳門",
+        sub: "暫抓 NX825（08:30 起飛 → 11:30 抵澳門）｜05:05 退房搭預約計程車／送機直達機場",
+        infoOnly: "✈️ <strong>清晨離境提醒：</strong>路線同 Day 1 地圖反向（約 55 分直達仁川 T1）；建議前一晚完成行李打包並向飯店確認 <strong>05:05 計程車／送機</strong>。到仁川 T1 先於電子退稅機（KIOSK）掃描市區購物退稅單（醫美本次無退稅），過海關後必買仁川限定伴手禮 <strong>Paris Baguette「안녕 奶油夾心餅乾」</strong>！"
+      }
+    ];
+
+    const votes = {};
+    DAYS.forEach(d => (d.stops || []).forEach(s => votes[s.id] = "keep"));
+
+    let activeDay = "all";
+    function render() {
+      const container = document.getElementById("content");
+      container.innerHTML = "";
+      DAYS.filter(d => activeDay === "all" || d.id === activeDay).forEach(d => {
+        const sec = document.createElement("section");
+        sec.className = "day-section";
+        sec.innerHTML = `
+          <div class="day-header">
+            <h2>${d.title}</h2>
+            <div class="day-sub">${d.sub}</div>
+          </div>
+        `;
+        if (d.mapUrl) {
+          const mapCard = document.createElement("div");
+          mapCard.className = "map-card";
+          mapCard.innerHTML = `
+            <div class="map-card-head">
+              <strong>${d.mapLabel}</strong>
+              <a class="maps-link" href="${d.mapUrl}" target="_blank">${d.mapLinkText || '在 Google Maps 開啟導航路線 ↗'}</a>
+            </div>
+            ${d.mapImg ? `
+            <div class="map-img-wrap" onclick="openLightbox('${d.mapImg}', '${d.mapLabel}')">
+              <img src="${d.mapImg}" alt="${d.mapLabel}" />
+            </div>
+            ` : ''}
+          `;
+          sec.appendChild(mapCard);
+        }
+        if (d.infoOnly) {
+          const box = document.createElement("div");
+          box.className = "info-card";
+          box.innerHTML = d.infoOnly;
+          sec.appendChild(box);
+        } else {
+          const grid = document.createElement("div");
+          grid.className = "grid";
+          d.stops.forEach(s => {
+            const v = votes[s.id];
+            const card = document.createElement("article");
+            card.className = `card state-${v}`;
+            card.innerHTML = `
+              <div class="photo-wrap" onclick="openLightbox('${s.img}', '${s.title}')">
+                <img src="${s.img}" alt="${s.title}" loading="lazy" />
+                <span class="time-pill">${s.time}</span>
+                <span class="tag-pill ${s.tagClass}">${s.tag}</span>
+              </div>
+              <div class="card-body">
+                <h3 class="card-title">${s.title}</h3>
+                <div class="route-line">${s.route}</div>
+                <p class="desc">${s.desc}</p>
+                <div class="worth-box ${s.drama ? 'drama-box' : ''}">${s.worth}</div>
+                <div class="actions">
+                  <button class="vote-btn ${v==='keep'?'active-keep':''}" onclick="setVote('${s.id}','keep')">✅ 保留</button>
+                  <button class="vote-btn ${v==='discuss'?'active-discuss':''}" onclick="setVote('${s.id}','discuss')">🤔 再討論</button>
+                  <button class="vote-btn ${v==='drop'?'active-drop':''}" onclick="setVote('${s.id}','drop')">❌ 刪掉</button>
+                  <a class="maps-link" href="${s.maps}" target="_blank">地圖 ↗</a>
+                </div>
+              </div>
+            `;
+            grid.appendChild(card);
+          });
+          sec.appendChild(grid);
+        }
+        container.appendChild(sec);
+      });
+      updateSummary();
+    }
+
+    function filterDay(id, btn) {
+      activeDay = id;
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      render();
+    }
+    function setVote(id, val) { votes[id] = val; render(); }
+    function updateSummary() {
+      const all = DAYS.flatMap(d => d.stops || []);
+      const keep = all.filter(s => votes[s.id] === "keep").length;
+      const discuss = all.filter(s => votes[s.id] === "discuss").length;
+      const drop = all.filter(s => votes[s.id] === "drop").length;
+      document.getElementById("summaryText").innerHTML =
+        `目前各站狀態：<strong>✅ 保留 ${keep} 站</strong> ｜ 🤔 再討論 ${discuss} 站 ｜ ❌ 刪掉 ${drop} 站（點任何地圖或照片皆可放大）`;
+    }
+    function copySelection() {
+      const all = DAYS.flatMap(d => d.stops || []);
+      const keep = all.filter(s => votes[s.id] === "keep").map(s => s.title);
+      const discuss = all.filter(s => votes[s.id] === "discuss").map(s => s.title);
+      const drop = all.filter(s => votes[s.id] === "drop").map(s => s.title);
+      const text = [
+        "【首爾五日行程看圖確認結果】",
+        "✅ 保留：\n- " + (keep.join("\n- ") || "無"),
+        "🤔 再討論／想替換：\n- " + (discuss.join("\n- ") || "無"),
+        "❌ 刪掉：\n- " + (drop.join("\n- ") || "無"),
+      ].join("\n\n");
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.querySelector(".copy-btn");
+        btn.textContent = "✅ 已複製！貼回對話即可";
+        setTimeout(() => btn.textContent = "📋 複製我對各站的保留／刪改意見", 2500);
+      });
+    }
+    function copyText(str, btn) {
+      navigator.clipboard.writeText(str).then(() => {
+        const orig = btn.textContent;
+        btn.textContent = "✅ 已複製！";
+        setTimeout(() => btn.textContent = orig, 2000);
+      });
+    }
+    function openLightbox(src, cap) {
+      document.getElementById("lbImg").src = src;
+      document.getElementById("lbCap").textContent = cap + "（點任意處關閉）";
+      document.getElementById("lightbox").classList.add("open");
+    }
+    function closeLightbox() { document.getElementById("lightbox").classList.remove("open"); }
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeLightbox(); });
+    render();
+  </script>
+</body>
+</html>
