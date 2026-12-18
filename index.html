@@ -948,21 +948,21 @@ Chinese/English interpreter preferred.</div>
         </div>
       </div>
 
-      <div class="section-title">🐷 12/20（日）18:30 待確認｜梨泰院 Pig Restaurant 本店</div>
+      <div class="section-title">🐷 12/20（日）18:30 已訂 2 位｜梨泰院 Pig Restaurant 本店</div>
       <div class="card">
         <div class="card-hero" onclick="openLightbox(this.querySelector('img').src, '梨泰院 Pig Restaurant 本店（돼지래스토랑）')">
           <img id="bookingPigImg" alt="Pig Restaurant 本店" />
           <span class="time-pill-img">🐷 12/20（日）18:30</span>
-          <span class="tag-pill-img tag-img-food">訂位待確認</span>
+          <span class="tag-pill-img tag-img-food">已訂 2 位</span>
         </div>
         <div style="font-size:13.5px; margin-bottom:8px;">
           <strong>本店（돼지래스토랑）：</strong>서울 용산구 이태원동 128-19<br />
           <strong>電話：</strong><a href="tel:+821051708070" style="color:var(--primary-text);font-weight:700;">+82 10-5170-8070</a>（二店：<a href="tel:+827081187370" style="color:var(--primary-text);">+82 70-8118-7370</a>）<br />
-          <strong>營業：</strong>每日 16:30–24:00（未開 Catchtable，靠 IG `@pigrestaurant2` 或飯店代打確認）
+          <strong>到店時間：</strong>預計 18:15 抵達，18:30 入座。
         </div>
-        <div class="copy-box" id="pigIgMsg">Hello! I'm visiting Seoul from Macau and would love to confirm a dinner reservation for 2 people at Pig Restaurant (Itaewon) at 6:30 p.m. on Sunday, December 20, 2026, at the main branch (Itaewon-dong 128-19). Thank you!</div>
+        <div class="copy-box" id="pigIgMsg">안녕하세요. 오늘 저녁 6시 30분에 두 명 예약했습니다.</div>
         <div class="btn-row">
-          <button class="btn btn-primary" onclick="copyById('pigIgMsg', '已複製 IG 確認訊息')">📋 複製 IG 訊息</button>
+          <button class="btn btn-primary" onclick="copyById('pigIgMsg', '已複製 韓文')">📋 複製 到店韓文</button>
           <a class="btn btn-transit" href="https://www.google.com/maps/dir/?api=1&destination=128-19+Itaewon-dong+Yongsan-gu+Seoul&travelmode=transit" target="_blank" rel="noopener">🚇 搭車導航</a>
           <a class="btn" href="https://maps.app.goo.gl/bBL5rEed7svwh1Mm7" target="_blank" rel="noopener">📍 Google Maps</a>
           <button class="btn btn-taxi" onclick="openDriverModal('돼지래스토랑 (이태원)', '서울 용산구 이태원동 128-19', 'Pig Restaurant 本店（12/20 18:30）')">🚕 司機看</button>
@@ -1417,11 +1417,11 @@ Chinese/English interpreter preferred.</div>
           { label: '🥟 廣藏市場', query: 'Gwangjang Market Seoul', kr: '광장시장', note: '11:15 早午餐｜2 號線乙支路 4 街站 4 號口' },
           { label: '📚 FIKEE 書屋咖啡', query: 'FIKEE Seosulla-gil Jongno Seoul', kr: '파이키 서순라길', note: '13:30 廣藏步行預留 25 分，宗廟石牆景' },
           { label: '🌇 駱山公園', query: 'Naksan Park, 41 Naksan-gil, Jongno-gu, Seoul', kr: '낙산공원', note: '16:00 抵達，17:00 搭 종로03 下山' },
-          { label: '🐷 Pig Restaurant 本店', query: '128-19 Itaewon-dong, Yongsan-gu, Seoul', kr: '돼지래스토랑 본점', note: '18:30 梨泰院熟成烤豬肉（6 號線梨泰院站）' }
+          { label: '🐷 Pig Restaurant 本店', query: '128-19 Itaewon-dong, Yongsan-gu, Seoul', kr: '돼지래스토랑 본점', note: '18:30 已訂 2 位｜梨泰院熟成烤豬肉（6 號線梨泰院站）' }
         ],
         alert: {
           type: 'warn',
-          text: '廣藏市場備好現金。17:00 前到駱山公園公車站，預留 75 分鐘往梨泰院。18:30 晚餐仍待確認。'
+          text: '廣藏市場備好現金。17:00 前到駱山公園公車站，預留 75 分鐘往梨泰院。18:30 Pig Restaurant 本店已訂 2 位。'
         },
         stops: [
           {
@@ -1485,7 +1485,7 @@ Chinese/English interpreter preferred.</div>
           {
             id: 'd3-6',
             time: '18:30–20:00',
-            tag: '待確認',
+            tag: '已訂 2 位',
             tagClass: 'tag-fixed',
             imgTagClass: 'tag-img-fixed',
             img: 'pig_restaurant_real.jpg',
@@ -1694,7 +1694,7 @@ Chinese/English interpreter preferred.</div>
       { day: 'Day 3（12/20 11:15）', zh: '廣藏市場', krName: '광장시장', krAddr: '서울 종로구 창경궁로 88', mapQuery: 'Gwangjang Market Seoul', note: '乙支路 4 街站 4 號口步行 5 分' },
       { day: 'Day 3（12/20 13:30）', zh: 'FIKEE 獨立書店咖啡廳', krName: '파이키 (FIKEE)', krAddr: '서울 종로구 서순라길 81', mapQuery: 'FIKEE Seosulla-gil Jongno Seoul', note: '宗廟西巡邏路石牆旁' },
       { day: 'Day 3（12/20 16:00）', zh: '駱山公園（山頂展望台入口）', krName: '낙산공원 (정상 전망대 입구)', krAddr: '서울 종로구 낙산길 41', mapQuery: 'Naksan Park, 41 Naksan-gil, Jongno-gu, Seoul', note: '小區公車 종로03 終點站／計程車直上山頂' },
-      { day: 'Day 3（12/20 18:30）', zh: '梨泰院 Pig Restaurant 本店', krName: '돼지래스토랑 본점', krAddr: '서울 용산구 이태원동 128-19', mapQuery: '128-19 Itaewon-dong, Yongsan-gu, Seoul', note: '6 號線梨泰院站｜電話 010-5170-8070' },
+      { day: 'Day 3（12/20 18:30）', zh: '梨泰院 Pig Restaurant 本店', krName: '돼지래스토랑 본점', krAddr: '서울 용산구 이태원동 128-19', mapQuery: '128-19 Itaewon-dong, Yongsan-gu, Seoul', note: '已訂 2 位｜6 號線梨泰院站｜電話 010-5170-8070' },
       { day: 'Day 4（12/21 白天）', zh: '聖水洞（自然島鹽麵包／能洞水芹菜）', krName: '성수동 연무장길', krAddr: '서울 성동구 연무장길 56-1', mapQuery: 'Jayeondo Salt Bread Seongsu Seoul', note: '2 號線聖水站直達' },
       { day: 'Day 4（12/21 晚上）', zh: '孔德 真味食堂（醬油蟹）', krName: '진미식당', krAddr: '서울 마포구 마포대로 186-6', mapQuery: 'Jinmi Sikdang Mapo Seoul', note: '兒嶺站，未訂到' },
       { day: 'Day 4（12/21 晚上）', zh: '延南洞 風川炭火烤鰻魚', krName: '풍천장어 연남점', krAddr: '서울 마포구 동교로27길 39', mapQuery: 'Pungcheon Jangeo Yeonnam Seoul', note: '2 號線弘大入口站步行可達' },
@@ -1720,7 +1720,7 @@ Chinese/English interpreter preferred.</div>
       trip: [
         { id: 't1', text: '預購 12/19 南山首爾塔觀景台門票（Klook / Trip.com）', note: '免現場寒風排隊買票' },
         { id: 't2', text: '12/19 韓瓦談 19:00 已訂 2 位', note: '17:20 下山，備好 CATCHTABLE 訂位畫面' },
-        { id: 't3', text: '確認 12/20 18:30 梨泰院 Pig Restaurant 本店訂位', note: '可用 IG @pigrestaurant2 或請飯店禮賓部代打' },
+        { id: 'pig-arrival', text: '12/20 18:30 Pig Restaurant 本店已訂 2 位', note: '17:00 從駱山下山，18:15 到店出示訂位紀錄' },
         { id: 'costco', text: '12/21 帶 Costco 會員卡和購物袋', note: '出門前先打包，20:00 逛楊坪店' },
         { id: 't4', text: '12/21 晚間完成打包、整理退稅單＆確認 04:05 往機場交通', note: '液體放託運，退稅單與護照放隨身包' }
       ]
@@ -1850,7 +1850,7 @@ Chinese/English interpreter preferred.</div>
           ['10:10','九老 → 廣藏市場 · 65 分','2 號線往大林，乙支路 4 街站 4 號口步行至市場。',H,q(0)],
           ['13:05','廣藏市場 → FIKEE · 25 分','沿宗廟外圍步行，13:30 咖啡。',q(0),q(1),'walking'],
           ['15:00','FIKEE → 駱山 · 60 分','鐘路三街搭 1 號線至東大門，2 號口附近轉 종로03 往山頂。',q(1),q(2)],
-          ['17:00','駱山 → 梨泰院 · 75 分','종로03 至昌信站，轉 6 號線至梨泰院。18:15 抵達，18:30 烤豬待確認。',q(2),q(3)],
+          ['17:00','駱山 → 梨泰院 · 75 分','종로03 至昌信站，轉 6 號線至梨泰院。18:15 抵達，18:30 Pig Restaurant 已訂 2 位。',q(2),q(3)],
           ['20:00','梨泰院 → 九老 · 60 分','6 號線到合井，轉 2 號線往大林。',q(3),H]
         ],
         day4:()=>[
