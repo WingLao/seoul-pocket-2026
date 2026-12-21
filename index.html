@@ -1573,7 +1573,7 @@ Chinese/English interpreter preferred.</div>
           { label: '🍪 樂天超市 首爾站店', query: '롯데마트 제타플렉스 서울역점', kr: '롯데마트 제타플렉스 서울역점', note: '2 樓零食區｜星期一 10:00–24:00' },
           { label: '🛍️ 樂天奧特萊斯 首爾站店', query: '롯데아울렛 서울역점', kr: '롯데아울렛 서울역점', note: '首爾站 1 號出口｜今日 10:30–21:00' },
           { label: '🥟 南大門市場（有時間才去）', query: 'Namdaemun Market Seoul', kr: '남대문시장', note: '首爾站旁邊，順路看看手信' },
-          { label: '🧥 明洞 The North Face 明洞店', query: '더노스페이스 명동점 서울 중구 퇴계로 128', kr: '더노스페이스 명동점', note: '明洞站 2 號出口｜約 10:00–21:00｜可退稅' },
+          { label: '🧥 明洞 The North Face 明洞店', query: '더노스페이스 명동점 서울 중구 퇴계로 128', kr: '더노스페이스 명동점', naverQuery: '노스페이스 명동점 퇴계로 128', note: '明洞站 2 號出口｜約 10:00–21:00｜可退稅' },
           { label: '✈️ 仁川機場 T1・機場酒店（已訂）', query: 'Incheon International Airport Terminal 1', kr: '공항 호텔', note: '晚上取回行李，搭 AREX 往 T1｜機場酒店已訂' }
         ],
         alert: {
@@ -1671,7 +1671,7 @@ Chinese/English interpreter preferred.</div>
             krAddr: '서울특별시 중구 퇴계로 128',
             mapQuery: '더노스페이스 명동점 서울 중구 퇴계로 128',
             transitOrigin: 'Seoul Station',
-            naverQuery: '더노스페이스 명동점',
+            naverQuery: '노스페이스 명동점 퇴계로 128',
             route: '由首爾站搭 4 號線往 명동역（明洞站），2 站不用轉車，2 號出口一出站就到。',
             desc: '더노스페이스 명동점，서울특별시 중구 퇴계로 128（B1–3F）。星期一約 10:00–21:00，21:00 關門。電話 02-3789-1003，可退稅。',
             tip: '預留時間回首爾站取行李，再搭 AREX 到仁川 T1，前往機場酒店（已訂）。人工寄存櫃檯請在約 21:50 前取件。大堂 1、2 號出口之間的寄存櫃約開到 24:00。'
@@ -1762,7 +1762,7 @@ Chinese/English interpreter preferred.</div>
       { day: 'Day 4（12/21 11:00）', zh: '肉典食堂（육전제면소）', krName: '육전제면소', krAddr: '서울 동대문구 난계로30길 16', mapQuery: '육전제면소 난계로30길 16 서울', note: '신설동역 10 號出口附近｜星期一 11:00–15:00、17:00–22:00｜電話 02-2039-6746' },
       { day: 'Day 4（12/21 下午）', zh: '樂天超市首爾站店（2 樓零食區）', krName: '롯데마트 제타플렉스 서울역점', krAddr: '서울 용산구 한강대로 405', mapQuery: '롯데마트 제타플렉스 서울역점', note: '星期一 10:00–24:00' },
       { day: 'Day 4（12/21 下午）', zh: '樂天奧特萊斯首爾站店', krName: '롯데아울렛 서울역점', krAddr: '서울 용산구 한강대로 405', mapQuery: '롯데아울렛 서울역점', note: '首爾站 1 號出口｜今日 10:30–21:00｜2、3、4 樓寄存櫃約 21:00 隨商場關' },
-      { day: 'Day 4（12/21 下午）', zh: '明洞 The North Face 明洞店', krName: '더노스페이스 명동점', krAddr: '서울특별시 중구 퇴계로 128', mapQuery: '더노스페이스 명동점 서울 중구 퇴계로 128', note: '明洞站 2 號出口｜21:00 關門｜可退稅' },
+      { day: 'Day 4（12/21 下午）', zh: '明洞 The North Face 明洞店', krName: '더노스페이스 명동점', krAddr: '서울특별시 중구 퇴계로 128', mapQuery: '더노스페이스 명동점 서울 중구 퇴계로 128', naverQuery: '노스페이스 명동점 퇴계로 128', note: '明洞站 2 號出口｜21:00 關門｜可退稅' },
       { day: 'Day 4（12/21 晚上）', zh: '機場酒店（已訂）', krName: '공항 호텔', krAddr: '인천국제공항 제1여객터미널 인근', mapQuery: 'Incheon International Airport Terminal 1', note: '機場酒店已訂｜晚上由首爾站取回行李，搭 AREX 往仁川 T1，再前往已訂的機場酒店' },
       { day: 'Day 5（12/22 04:05）', zh: '仁川國際機場 第一航廈（T1 出境）', krName: '인천국제공항 제1여객터미널 출국장', krAddr: '인천 중구 공항로 272', mapQuery: 'Incheon International Airport Terminal 1', note: '澳門航空在 T1 出境大廳' }
     ];
@@ -2070,7 +2070,7 @@ Chinese/English interpreter preferred.</div>
                 <div class="map-selected-info"><strong>${curPin.label}</strong>（${curPin.kr}）· ${curPin.note}</div>
                 <div class="btn-row">
                   <a class="btn btn-transit btn-sm" href="${gmapTransit(curPin.query)}" target="_blank" rel="noopener">🚇 從我現在位置搭車去</a>
-                  <a class="btn btn-naver btn-sm" href="${naverSearch(curPin.kr)}">🟢 Naver Map</a>
+                  <a class="btn btn-naver btn-sm" href="${naverSearch(curPin.naverQuery || curPin.kr)}">🟢 Naver Map</a>
                   <a class="btn btn-primary btn-sm" href="${gmapPlace(curPin.query)}" target="_blank" rel="noopener">📍 Google Maps</a>
                 </div>
               </div>
@@ -2203,7 +2203,7 @@ Chinese/English interpreter preferred.</div>
           <div class="taxi-kr">${item.krName} · ${item.krAddr}</div>
           <div class="btn-row">
             <a class="btn btn-transit btn-sm" href="${gmapTransit(item.mapQuery)}" target="_blank" rel="noopener">🚇 搭車去（即時）</a>
-            <a class="btn btn-naver btn-sm" href="${naverSearch(item.krName)}">🟢 Naver Map</a>
+            <a class="btn btn-naver btn-sm" href="${naverSearch(item.naverQuery || item.krName)}">🟢 Naver Map</a>
             <a class="btn btn-primary btn-sm" href="${gmapPlace(item.mapQuery)}" target="_blank" rel="noopener">📍 Google</a>
             <button class="btn btn-taxi btn-sm" onclick="openDriverModal('${escapeAttr(item.krName)}', '${escapeAttr(item.krAddr)}', '${escapeAttr(item.zh + '｜' + item.note)}')">🚕 司機大字</button>
             <button class="btn btn-sm" onclick="copyText('${escapeAttr(item.krAddr + ' ' + item.krName)}', '已複製韓文地址')">📋 複製</button>
