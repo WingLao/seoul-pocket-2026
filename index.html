@@ -905,7 +905,7 @@ a.leg b:after{content:" ↗";color:var(--primary-text)}
           <div class="hotel-sub">서울 구로구 디지털로32길 72</div>
           <div class="btn-row">
             <a class="btn btn-sm btn-transit" href="https://www.google.com/maps/dir/?api=1&destination=72+Digital-ro+32-gil+Guro-gu+Seoul+08393&travelmode=transit" target="_blank" rel="noopener">🚇 搭車回飯店</a>
-            <a class="btn btn-sm btn-naver" href="https://map.naver.com/p/search/%ED%8F%AC%ED%8F%AC%EC%9D%B8%EC%B8%A0%20%EB%B0%94%EC%9D%B4%20%EC%89%90%EB%9D%BC%ED%86%A4%20%EC%A1%B0%EC%84%A0%20%EC%84%9C%EC%9A%B8%20%EA%B5%AC%EB%A1%9C" target="_blank" rel="noopener">🟢 Naver</a>
+            <a class="btn btn-sm btn-naver" href="nmap://search?query=%ED%8F%AC%ED%8F%AC%EC%9D%B8%EC%B8%A0%20%EB%B0%94%EC%9D%B4%20%EC%89%90%EB%9D%BC%ED%86%A4%20%EC%A1%B0%EC%84%A0%20%EC%84%9C%EC%9A%B8%20%EA%B5%AC%EB%A1%9C&amp;appname=seoul-pocket-2026">🟢 Naver</a>
             <button class="btn btn-sm btn-taxi" onclick="openDriverModal('포포인츠 바이 쉐라톤 조선 서울 구로', '서울특별시 구로구 디지털로32길 72', 'Four Points Guro 飯店（近九老數碼園區站）')">🚕 司機看</button>
           </div>
         </div>
@@ -1188,8 +1188,40 @@ Chinese/English interpreter preferred.</div>
       return url;
     }
     function naverSearch(query) {
-      return 'https://map.naver.com/p/search/' + encodeURIComponent(query);
+      return 'nmap://search?query=' + encodeURIComponent(query) + '&amp;appname=seoul-pocket-2026';
     }
+
+    let naverFallbackTimer;
+    let naverFallbackLink;
+
+    function clearNaverFallback() {
+      clearTimeout(naverFallbackTimer);
+      naverFallbackLink?.remove();
+      naverFallbackLink = null;
+    }
+
+    document.addEventListener('click', event => {
+      const link = event.target.closest('a.btn-naver[href^="nmap://search?"]');
+      if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+      clearNaverFallback();
+      // Keep the native link click so the browser can open the app directly.
+      naverFallbackTimer = setTimeout(() => {
+        if (document.hidden || !link.isConnected) return;
+
+        const query = new URL(link.href).searchParams.get('query');
+        naverFallbackLink = document.createElement('a');
+        naverFallbackLink.className = 'btn btn-sm';
+        naverFallbackLink.href = 'https://map.naver.com/p/search/' + encodeURIComponent(query);
+        naverFallbackLink.textContent = '改用 NAVER 網頁版';
+        link.after(naverFallbackLink);
+      }, 2000);
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) clearNaverFallback();
+    });
+    window.addEventListener('pagehide', clearNaverFallback);
 
     const HOTEL_DEST = 'Four Points by Sheraton Josun, Seoul Guro, 72 Digital-ro 32-gil, Guro-gu, Seoul';
 
@@ -2019,7 +2051,7 @@ Chinese/English interpreter preferred.</div>
                 <div class="map-selected-info"><strong>${curPin.label}</strong>（${curPin.kr}）· ${curPin.note}</div>
                 <div class="btn-row">
                   <a class="btn btn-transit btn-sm" href="${gmapTransit(curPin.query)}" target="_blank" rel="noopener">🚇 從我現在位置搭車去</a>
-                  <a class="btn btn-naver btn-sm" href="${naverSearch(curPin.kr)}" target="_blank" rel="noopener">🟢 Naver Map</a>
+                  <a class="btn btn-naver btn-sm" href="${naverSearch(curPin.kr)}">🟢 Naver Map</a>
                   <a class="btn btn-primary btn-sm" href="${gmapPlace(curPin.query)}" target="_blank" rel="noopener">📍 Google Maps</a>
                 </div>
               </div>
@@ -2091,7 +2123,7 @@ Chinese/English interpreter preferred.</div>
                     ${(opt.krCopy || opt.mapQuery) ? `
                       <div class="sub-item-actions">
                         ${opt.mapQuery ? `<a class="btn btn-sm btn-transit" href="${gmapTransit(opt.mapQuery)}" target="_blank" rel="noopener">🚇 搭車去</a>` : ''}
-                        ${opt.krCopy ? `<a class="btn btn-sm btn-naver" href="${naverSearch(opt.krCopy)}" target="_blank" rel="noopener">🟢 Naver</a>` : ''}
+                        ${opt.krCopy ? `<a class="btn btn-sm btn-naver" href="${naverSearch(opt.krCopy)}">🟢 Naver</a>` : ''}
                         ${opt.mapQuery ? `<a class="btn btn-sm btn-primary" href="${gmapPlace(opt.mapQuery)}" target="_blank" rel="noopener">📍 Google</a>` : ''}
                         ${opt.krCopy ? `<button class="btn btn-sm" onclick="copyText('${escapeAttr(opt.krCopy)}', '已複製店名')">📋 複製</button>` : ''}
                       </div>
@@ -2115,7 +2147,7 @@ Chinese/English interpreter preferred.</div>
               }
             }
             if (stop.naverQuery) {
-              html += `<a class="btn btn-naver" href="${naverSearch(stop.naverQuery)}" target="_blank" rel="noopener">🟢 Naver Map</a>`;
+              html += `<a class="btn btn-naver" href="${naverSearch(stop.naverQuery)}">🟢 Naver Map</a>`;
             }
             if (stop.mapsUrlDirect || stop.mapQuery) {
               html += `<a class="btn btn-primary" href="${stop.mapsUrlDirect || gmapPlace(stop.mapQuery)}" target="_blank" rel="noopener">📍 Google Maps</a>`;
@@ -2152,7 +2184,7 @@ Chinese/English interpreter preferred.</div>
           <div class="taxi-kr">${item.krName} · ${item.krAddr}</div>
           <div class="btn-row">
             <a class="btn btn-transit btn-sm" href="${gmapTransit(item.mapQuery)}" target="_blank" rel="noopener">🚇 搭車去（即時）</a>
-            <a class="btn btn-naver btn-sm" href="${naverSearch(item.krName)}" target="_blank" rel="noopener">🟢 Naver Map</a>
+            <a class="btn btn-naver btn-sm" href="${naverSearch(item.krName)}">🟢 Naver Map</a>
             <a class="btn btn-primary btn-sm" href="${gmapPlace(item.mapQuery)}" target="_blank" rel="noopener">📍 Google</a>
             <button class="btn btn-taxi btn-sm" onclick="openDriverModal('${escapeAttr(item.krName)}', '${escapeAttr(item.krAddr)}', '${escapeAttr(item.zh + '｜' + item.note)}')">🚕 司機大字</button>
             <button class="btn btn-sm" onclick="copyText('${escapeAttr(item.krAddr + ' ' + item.krName)}', '已複製韓文地址')">📋 複製</button>
