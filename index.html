@@ -981,7 +981,7 @@ Chinese/English interpreter preferred.</div>
       <div class="card" style="font-size:13.5px;">
 <p><strong>12/19 19:00 韓瓦談 漢南本店 · 2 位已確認</strong><br>17:20 從南山下山，18:40 到店。서울 용산구 독서당로 65-1 2층</p>
         <p style="margin:0 0 8px;"><strong>• 12/19 傍晚 南山首爾塔門票：</strong>Klook／Trip.com 先買 QR code，免現場排售票處。</p>
-<p>12/21 18:00 真味食堂未訂到，先按延南洞晚餐安排行車。</p>
+<p>12/21 改為肉典食堂、首爾站零食與 outlet、晚上往機場酒店（機場酒店未訂）。</p>
         <p style="margin:0;"><strong>• 12/22 仁川 T1 退稅：</strong>購物退稅單集中收好 → 出境大廳電子退稅機（KIOSK）掃護照與單據 → 入關後於 <strong>28 號登機門附近</strong> 領現金或退卡。（本次醫美專案無退稅）</p>
       </div>
 
@@ -1532,124 +1532,114 @@ Chinese/English interpreter preferred.</div>
         dateStr: '12/21',
         isoDate: '2026-12-21',
         weekday: '一',
-        title: '聖水洞・延南洞晚餐・Costco',
-        subtitle: '10:00 離開九老 • 16:30 從聖水出發 • 20:00 Costco',
+        title: '肉典食堂・首爾站零食與Outlet・機場酒店',
+        subtitle: '退房寄放行李 • 11:00 肉典食堂 • 首爾站 • 晚上往機場酒店',
         mapPins: [
-          { label: '🚇 聖水站', query: 'Seongsu Station Seoul', kr: '성수역', note: '九老直達連步行預留 75 分' },
-          { label: '🍲 能洞水芹菜', query: 'Neungdong Minari Seongsu Seoul', kr: '능동미나리 성수점', note: '水芹菜牛骨湯飯（先看 Catchtable）' },
-          { label: '🍲 祖傳三代排骨湯', query: 'Somunnan Seongsu Gamjatang Seoul', kr: '소문난 성수 감자탕', note: '聖水地標級熱鍋' },
-          { label: '🥐 自然島鹽麵包', query: 'Jayeondo Salt Bread Seongsu Seoul', kr: '자연도소금빵 성수', note: '現烤法國奶油鹽麵包' },
-          { label: '🦀 真味食堂醬油蟹', query: 'Jinmi Sikdang Mapo Seoul', kr: '진미식당 마포', note: '兒嶺站，未訂到' },
-          { label: '🐟 風川炭火烤鰻魚', query: 'Pungcheon Jangeo Yeonnam Seoul', kr: '풍천장어 연남동', note: '弘大延南洞，吃完 2 號線前往永登浦區廳' }
-          ,{ label: '🛒 Costco 楊坪', query: '코스트코 양평점 서울 영등포구 선유로 156', kr: '코스트코 양평점', note: '20:00–20:50｜永登浦區廳站步行約 10–15 分鐘' }
+          { label: '🏨 九老福朋飯店', query: 'Four Points by Sheraton Josun Seoul Guro', kr: '포포인츠 바이 쉐라톤 조선 서울 구로', note: '10:00–10:40 退房，帶行李往首爾站' },
+          { label: '🥩 肉典食堂（육전제면소）', query: '육전제면소 난계로30길 16 서울', kr: '육전제면소', note: '11:00–12:30 午餐｜신설동역 10 號出口附近｜星期一 11:00–15:00、17:00–22:00' },
+          { label: '🚉 首爾站', query: 'Seoul Station', kr: '서울역', note: '신설동역 搭 1 號線約 15 分鐘，不用轉車' },
+          { label: '🍪 樂天超市 首爾站店', query: '롯데마트 제타플렉스 서울역점', kr: '롯데마트 제타플렉스 서울역점', note: '2 樓零食區｜星期一 10:00–24:00' },
+          { label: '🛍️ 樂天奧特萊斯 首爾站店', query: '롯데아울렛 서울역점', kr: '롯데아울렛 서울역점', note: '首爾站 1 號出口｜今日 10:30–21:00' },
+          { label: '🥟 南大門市場（有時間才去）', query: 'Namdaemun Market Seoul', kr: '남대문시장', note: '首爾站旁邊，順路看看手信' },
+          { label: '✈️ 仁川機場 T1・機場酒店', query: 'Grand Hyatt Incheon', kr: '그랜드 하얏트 인천', note: '晚上取回行李，搭 AREX 往 T1｜機場酒店未訂' }
         ],
         alert: {
           type: 'info',
-          text: '真味食堂未訂到。16:30 前若未收到確認就去延南洞。今晚確認隔天 6004 班次、站牌與航廈。'
+          text: '今日改為：退房後把行李寄在首爾站，輕裝去肉典食堂，再回首爾站買零食、逛 outlet，晚上直接由首爾站往機場酒店，不用再回九老。機場酒店未訂。'
         },
         stops: [
           {
-            id: 'd4-2',
-            time: '11:15–12:45',
-            tag: '聖水午餐',
-            tagClass: 'tag-food',
-            imgTagClass: 'tag-img-food',
-            img: 'gamjatang_seoul.jpg',
-            title: '聖水洞暖胃人氣午餐',
-            mapQuery: 'Seongsu Station Seoul',
-            transitOrigin: 'Guro Digital Complex Station Seoul',
-            naverQuery: '성수역',
-            route: '10:00 出發，搭 2 號線往新林、江南方向至聖水，不用轉車。預留 75 分鐘到餐廳。',
-            desc: '週一平日大幅避開週末排隊潮！建議先打開 Catchtable 看能洞水芹菜候位狀況。',
-            options: [
-              {
-                name: '① 能洞水芹菜 聖水店（능동미나리）',
-                meta: '清香脆嫩水芹菜牛骨湯飯＋生牛肉拌飯｜兩人約 HK$200–280',
-                krCopy: '능동미나리 성수점',
-                mapQuery: 'Neungdong Minari Seongsu Seoul'
-              },
-              {
-                name: '② 祖傳三代聖水馬鈴薯排骨湯（소문난 성수 감자탕）',
-                meta: '大骨一夾即化＋紫蘇粉湯頭＋最後炒飯｜兩人約 HK$180–260',
-                krCopy: '소문난 성수 감자탕',
-                mapQuery: 'Somunnan Seongsu Gamjatang Seoul',
-                img: 'gamjatang_seoul.jpg'
-              }
-            ]
+            id: 'd4-checkout',
+            time: '10:00–10:40',
+            tag: '退房＆寄放行李',
+            tagClass: 'tag-move',
+            title: '九老飯店退房・帶行李往首爾站寄放',
+            krName: '포포인츠 바이 쉐라톤 조선 서울 구로',
+            krAddr: '서울특별시 구로구 디지털로32길 72',
+            mapQuery: 'Seoul Station',
+            transitOrigin: HOTEL_DEST,
+            naverQuery: '서울역 롯데아울렛',
+            route: '在九老福朋喜來登退房，帶行李往首爾站。有行李搭的士比較輕鬆。',
+            desc: '行李寄放在樂天奧特萊斯首爾站店（2、3、4 樓有寄存處）或樂天超市，之後輕裝出發。',
+            tip: '記住寄放位置和取回時間，晚上要回首爾站取行李再往機場。'
           },
           {
-            id: 'd4-3',
-            time: '13:00–16:30',
-            tag: '潮流＆咖啡',
+            id: 'd4-yukjeon',
+            time: '11:00–12:30',
+            tag: '午餐',
+            tagClass: 'tag-food',
+            title: '肉典食堂（육전제면소）',
+            krName: '육전제면소',
+            krAddr: '서울 동대문구 난계로30길 16',
+            mapQuery: '육전제면소 난계로30길 16 서울',
+            transitOrigin: 'Seoul Station',
+            naverQuery: '육전제면소 난계로30길 16',
+            route: '由首爾站出發，預留約 20–30 分鐘。新設洞站（신설동역）10 號出口附近。',
+            desc: '星期一營業 11:00–15:00、17:00–22:00。電話：02-2039-6746。今日沒有免費網上訂位，直接前往即可。',
+            tip: '不訂位直接去，11:00 剛開門時到最不用等。'
+          },
+          {
+            id: 'd4-back-seoul',
+            time: '約 12:45',
+            tag: '移動',
+            tagClass: 'tag-move',
+            title: '新設洞站搭 1 號線回首爾站',
+            krName: '서울역',
+            mapQuery: 'Seoul Station',
+            transitOrigin: '신설동역 서울',
+            naverQuery: '서울역',
+            route: '신설동역 搭 1 號線往首爾站，約 15 分鐘，不用轉車。'
+          },
+          {
+            id: 'd4-snack',
+            time: '下午',
+            tag: '買零食',
+            tagClass: 'tag-food',
+            title: '樂天超市首爾站店｜2 樓零食區買零食',
+            krName: '롯데마트 제타플렉스 서울역점',
+            krAddr: '서울 용산구 한강대로 405',
+            mapQuery: '롯데마트 제타플렉스 서울역점',
+            transitOrigin: 'Seoul Station',
+            naverQuery: '롯데마트 제타플렉스 서울역점',
+            desc: '零食在 2 樓零食區。星期一 10:00–24:00，今日有開（只在每月第 2、4 個星期三休息）。'
+          },
+          {
+            id: 'd4-outlet',
+            time: '下午（21:00 前）',
+            tag: 'Outlet',
+            tagClass: 'tag-move',
+            title: '樂天奧特萊斯首爾站店',
+            krName: '롯데아울렛 서울역점',
+            krAddr: '서울 용산구 한강대로 405',
+            mapQuery: '롯데아울렛 서울역점',
+            naverQuery: '롯데아울렛 서울역점',
+            route: '首爾站 1 號出口。',
+            desc: '首爾站有 outlet。今日營業 10:30–21:00，21:00 前逛完。'
+          },
+          {
+            id: 'd4-namdaemun',
+            time: '有時間才去',
+            tag: '順路備選',
             tagClass: 'tag-drama',
-            imgTagClass: 'tag-img-drama',
-            img: 'seongsu_dong.jpg',
-            title: '聖水洞咖啡甜點 ＋ 潮流選物慢逛',
-            krName: '성수동 카페거리 / 자연도소금빵',
-            krAddr: '서울 성동구 연무장길',
-            mapQuery: 'Jayeondo Salt Bread Seongsu Seoul',
-            naverQuery: '자연도소금빵 성수',
-            desc: '必買剛出爐「自然島鹽麵包（자연도소금빵，一袋 4 顆約 ₩12,000）」、喝 Onion 聖水 / 大林倉庫 / 精品咖啡；逛 Tamburins、Nonfiction、Matin Kim、Dior 概念店。冷了就進店吹暖氣！',
-            tip: '16:30 離開聖水商圈，按晚餐訂位狀態選路線。'
+            title: '南大門市場（順路，有時間才去）',
+            krName: '남대문시장',
+                        mapQuery: 'Namdaemun Market Seoul',
+            naverQuery: '남대문시장',
+            desc: '南大門市場就在首爾站旁邊，有時間可以順路看看手信，不用專程跑遠。'
           },
           {
-            id: 'd4-5',
-            time: '18:00–19:15',
-            tag: '收官大餐',
-            tagClass: 'tag-food',
-            imgTagClass: 'tag-img-food',
-            img: 'grilled_eel_kr.jpg',
-            title: '延南洞晚餐｜訂到真味才改去麻浦',
-            route: '聖水搭 2 號線往「往十里」方向至弘大入口，步行去延南洞。若已訂真味，在往十里轉 5 號線往傍花方向到兒嶺站（애오개）。',
-            desc: '19:15 前往 Costco。延南洞餐廳未訂位，若等候太久可在附近用餐。',
-            options: [
-              {
-                name: '候補｜真味食堂（未訂到，兒嶺站）',
-                meta: '必比登頂尖醬油蟹，週一營業但須提前訂位｜兩人約 HK$520–620',
-                krCopy: '진미식당 마포',
-                mapQuery: 'Jinmi Sikdang Mapo Seoul',
-                img: 'ganjang_gejang.jpg'
-              },
-              {
-                name: '主選｜延南洞風川炭火烤鰻魚',
-                meta: '外酥內嫩厚切淡水白鰻專人現烤，現場候位｜兩人約 HK$420–560',
-                krCopy: '풍천장어 연남동',
-                mapQuery: 'Pungcheon Jangeo Yeonnam Seoul',
-                img: 'grilled_eel_kr.jpg'
-              },
-
-
-
-
-
-
-            ]
-          },
-          {
-            id: 'd4-costco',
-            time: '20:00–20:50',
-            tag: '購物', tagClass: 'tag-move',
-            title: 'Costco 楊坪店｜買完直接回九老',
-            krName: '코스트코 양평점', krAddr: '서울 영등포구 선유로 156',
-            mapQuery: '코스트코 양평점 서울 영등포구 선유로 156',
-            naverQuery: '코스트코 양평점',
-            transitOrigin: '영등포구청역 서울',
-            route: '19:15 離開餐廳。弘大入口搭 2 號線往合井，永登浦區廳站（영등포구청역）下車。若改吃真味，從兒嶺搭 5 號線往傍花到同一站。出站步行約 10–15 分鐘。',
-            desc: '週一一般營業時間 10:00–22:00。以現場公告為準。先買清單上的物品，20:35 開始排隊結帳。晚餐延誤就縮短購物，保留回程和打包時間。',
-            tip: '帶有效實體會員卡和購物袋，預留行李重量。隔天 03:40 起床，建議早上出門前先整理行李。'
-          },
-          {
-            id: 'd4-6',
-            time: '21:30–22:00',
-            tag: '打包早睡',
+            id: 'd4-airport-hotel',
+            time: '晚上',
+            tag: '往機場酒店',
             tagClass: 'tag-fixed',
-            imgTagClass: 'tag-img-fixed',
-            title: '回飯店打包・整理退稅單・確認明早 04:05 往機場交通',
-            mapQuery: HOTEL_DEST,
-            transitOrigin: '코스트코 양평점 서울',
-            naverQuery: '포포인츠 바이 쉐라톤 조선 서울 구로',
-            route: '20:50 提袋離店，步行回永登浦區廳站。搭 2 號線往文來、大林，九老數碼園區站下車。',
-            desc: '液體與剪刀放託運、護照與退稅收據放隨身包，向櫃檯確認 6004 巴士首班時刻或清晨送機。'
+            title: '首爾站取回行李・搭 AREX 往仁川 T1・入住機場酒店',
+            krName: '그랜드 하얏트 인천',
+                        mapQuery: 'Grand Hyatt Incheon',
+            transitOrigin: 'Seoul Station',
+            naverQuery: '그랜드 하얏트 인천',
+            route: '在首爾站取回寄放的行李，搭機場鐵路（AREX）往仁川 T1，再前往機場酒店。',
+            desc: '建議住 T1 附近的 Grand Hyatt Incheon，由 T1 搭接駁車約 3–5 分鐘。機場酒店未訂。機場過境酒店在出境之後才能入住，今晚未出境住不到。',
+            tip: '6004 機場巴士停靠九老飯店門口，直達仁川 T1，約 90 分鐘，飯店附近尾班約 20:20。若按今日新安排、行李已寄在首爾站，不用回九老搭 6004，直接由首爾站搭 AREX。'
           }
         ]
       },
@@ -1684,7 +1674,7 @@ Chinese/English interpreter preferred.</div>
             transitOrigin: HOTEL_DEST,
             naverQuery: '인천국제공항 제1여객터미널',
             route: '04:05 退房後步行至九老樂天城市酒店站（롯데시티호텔구로，17752），04:25 前到站。參考首班 04:38，至 T1 約 90 分鐘。',
-            desc: '03:40 起床。確認車頭往仁川機場，勿在對向 17751 等車。若無法上車，立即改搭的士。'
+            desc: '03:40 起床。確認車頭往仁川機場，勿在對向 17751 等車。若無法上車，立即改搭的士。若前一晚已入住機場酒店，不用 03:40 從九老出發。航班暫按 NX825 08:30 由仁川 T1 起飛。'
           },
           {
             id: 'd5-3',
@@ -1720,10 +1710,10 @@ Chinese/English interpreter preferred.</div>
       { day: 'Day 3 備選（原定 12/20 13:30）', zh: 'FIKEE 獨立書店咖啡廳', krName: '파이키 (FIKEE)', krAddr: '서울 종로구 서순라길 81', mapQuery: 'FIKEE Seosulla-gil Jongno Seoul', note: '宗廟西巡邏路石牆旁' },
       { day: 'Day 3（12/20 16:00）', zh: '駱山公園（山頂展望台入口）', krName: '낙산공원 (정상 전망대 입구)', krAddr: '서울 종로구 낙산길 41', mapQuery: 'Naksan Park, 41 Naksan-gil, Jongno-gu, Seoul', note: '小區公車 종로03 終點站／計程車直上山頂' },
       { day: 'Day 3（12/20 18:30）', zh: '梨泰院 Pig Restaurant 本店', krName: '돼지래스토랑 본점', krAddr: '서울 용산구 이태원동 128-19', mapQuery: '128-19 Itaewon-dong, Yongsan-gu, Seoul', note: '已訂 2 位｜6 號線梨泰院站｜電話 010-5170-8070' },
-      { day: 'Day 4（12/21 白天）', zh: '聖水洞（自然島鹽麵包／能洞水芹菜）', krName: '성수동 연무장길', krAddr: '서울 성동구 연무장길 56-1', mapQuery: 'Jayeondo Salt Bread Seongsu Seoul', note: '2 號線聖水站直達' },
-      { day: 'Day 4（12/21 晚上）', zh: '孔德 真味食堂（醬油蟹）', krName: '진미식당', krAddr: '서울 마포구 마포대로 186-6', mapQuery: 'Jinmi Sikdang Mapo Seoul', note: '兒嶺站，未訂到' },
-      { day: 'Day 4（12/21 晚上）', zh: '延南洞 風川炭火烤鰻魚', krName: '풍천장어 연남점', krAddr: '서울 마포구 동교로27길 39', mapQuery: 'Pungcheon Jangeo Yeonnam Seoul', note: '2 號線弘大入口站步行可達' },
-      { day: 'Day 4（12/21 20:00）', zh: 'Costco 楊坪店', krName: '코스트코 양평점', krAddr: '서울 영등포구 선유로 156', mapQuery: '코스트코 양평점 서울', note: '永登浦區廳站步行約 10–15 分鐘' },
+      { day: 'Day 4（12/21 11:00）', zh: '肉典食堂（육전제면소）', krName: '육전제면소', krAddr: '서울 동대문구 난계로30길 16', mapQuery: '육전제면소 난계로30길 16 서울', note: '신설동역 10 號出口附近｜星期一 11:00–15:00、17:00–22:00｜電話 02-2039-6746' },
+      { day: 'Day 4（12/21 下午）', zh: '樂天超市首爾站店（2 樓零食區）', krName: '롯데마트 제타플렉스 서울역점', krAddr: '서울 용산구 한강대로 405', mapQuery: '롯데마트 제타플렉스 서울역점', note: '星期一 10:00–24:00' },
+      { day: 'Day 4（12/21 下午）', zh: '樂天奧特萊斯首爾站店', krName: '롯데아울렛 서울역점', krAddr: '서울 용산구 한강대로 405', mapQuery: '롯데아울렛 서울역점', note: '首爾站 1 號出口｜今日 10:30–21:00｜2、3、4 樓可寄放行李' },
+      { day: 'Day 4（12/21 晚上）', zh: 'Grand Hyatt Incheon（機場酒店・未訂）', krName: '그랜드 하얏트 인천', krAddr: '인천국제공항 제1여객터미널 인근', mapQuery: 'Grand Hyatt Incheon', note: '仁川 T1 接駁車約 3–5 分鐘' },
       { day: 'Day 5（12/22 04:05）', zh: '仁川國際機場 第一航廈（T1 出境）', krName: '인천국제공항 제1여객터미널 출국장', krAddr: '인천 중구 공항로 272', mapQuery: 'Incheon International Airport Terminal 1', note: '澳門航空在 T1 出境大廳' }
     ];
 
@@ -1746,8 +1736,8 @@ Chinese/English interpreter preferred.</div>
         { id: 't1', text: '預購 12/19 南山首爾塔觀景台門票（Klook / Trip.com）', note: '免現場寒風排隊買票' },
         { id: 't2', text: '12/19 韓瓦談 19:00 已訂 2 位', note: '17:20 下山，備好 CATCHTABLE 訂位畫面' },
         { id: 'pig-arrival', text: '12/20 18:30 Pig Restaurant 本店已訂 2 位', note: '17:00 從駱山下山，18:15 到店出示訂位紀錄' },
-        { id: 'costco', text: '12/21 帶 Costco 會員卡和購物袋', note: '出門前先打包，20:00 逛楊坪店' },
-        { id: 't4', text: '12/21 晚間完成打包、整理退稅單＆確認 04:05 往機場交通', note: '液體放託運，退稅單與護照放隨身包' }
+        { id: 'costco', text: '12/21 退房，行李寄放首爾站', note: '樂天奧特萊斯 2、3、4 樓或樂天超市，晚上取回再往機場' },
+        { id: 't4', text: '12/21 晚間完成打包、整理退稅單＆確認明早往機場交通', note: '液體放託運，退稅單與護照放隨身包。住機場酒店就不用 03:40 從九老出發' }
       ]
     };
 
@@ -1861,7 +1851,7 @@ Chinese/English interpreter preferred.</div>
       day1:[[1,23,'抵達仁川'],[0,0,'首爾翌日',1]],
       day2:[[0,8,'出門'],[0,16,'南山周邊'],[0,19,'漢南']],
       day3:[[0,13,'出門'],[0,16,'駱山周邊'],[0,18,'梨泰院']],
-      day4:[[0,10,'出門'],[0,14,'聖水'],[0,20,'Costco']],
+      day4:[[0,10,'出門'],[0,12,'新設洞'],[0,19,'首爾站']],
       day5:[[0,4,'九老候車'],[1,6,'仁川機場']]
     };
     const wxKey='seoul-winter-202612-v1';
@@ -1956,12 +1946,12 @@ Chinese/English interpreter preferred.</div>
           ['備選','原定上午 · 廣藏市場／FIKEE','原定 10:10 出門，11:15 廣藏市場早午餐，13:30 FIKEE 書屋。今日改為下午世進體育，此段保留作備選。',q(1),q(2),'walking']
         ],
         day4:()=>[
-          ['10:00','九老 → 聖水 · 75 分','2 號線往新林、江南。11:15 午餐，13:00 起逛街。',H,q(0)],
-          ['16:30','聖水 → 延南洞 · 預留 90 分','搭 2 號線經往十里到弘大入口，步行到風川鰻魚。18:00 晚餐，現場候位。',S,q(5)],
-          ['備選','真味食堂 · 未訂到','若確認 18:00 有位，16:30 改搭 2 號線到往十里，轉 5 號線到兒嶺站。',S,q(4)],
-          ['19:15','晚餐 → 永登浦區廳站','弘大入口搭 2 號線往合井。若吃真味，兒嶺搭 5 號線往傍花，同站下車。','', '영등포구청역 서울'],
-          ['20:00','Costco 楊坪店 · 50 分','19:45 從車站步行約 10–15 分鐘。帶會員卡，20:35 排隊結帳。','영등포구청역 서울',q(6),'walking'],
-          ['20:50','Costco → 九老 · 40 分','步行回永登浦區廳，2 號線經文來、大林。21:30 回房打包。',q(6),H]
+          ['10:00','九老飯店退房 → 首爾站','帶行李往首爾站，有行李搭的士比較輕鬆。行李寄放在樂天奧特萊斯（2、3、4 樓）或樂天超市。',H,'Seoul Station'],
+          ['11:00','首爾站 → 肉典食堂 · 20–30 分','11:00 剛開門時到最不用等。신설동역 10 號出口附近。星期一 11:00–15:00、17:00–22:00。','Seoul Station',q(1)],
+          ['約 12:45','新設洞 → 首爾站 · 約 15 分','신설동역 搭 1 號線回首爾站，不用轉車。',q(1),q(2)],
+          ['下午','首爾站零食與 outlet','樂天超市 2 樓零食區（星期一 10:00–24:00）。樂天奧特萊斯首爾站店，1 號出口，今日 10:30–21:00。有時間可順路去南大門市場。',q(3),q(4),'walking'],
+          ['晚上','首爾站 → 仁川 T1 → 機場酒店','取回寄放行李，搭 AREX 往 T1。建議 Grand Hyatt Incheon，接駁車約 3–5 分鐘。機場酒店未訂。','Seoul Station',A],
+          ['備註','6004 直達機場巴士','6004 停靠九老飯店門口，直達仁川 T1，約 90 分鐘，尾班約 20:20。行李寄在首爾站就不用回九老搭 6004。']
         ],
         day5:()=>[
           ['03:40','起床、退房','暫按 NX825 08:30 起飛。前晚核對機票及巴士首班。'],
@@ -1971,7 +1961,7 @@ Chinese/English interpreter preferred.</div>
           ['08:30','仁川 → 澳門','暫估澳門時間 11:30 抵達。']
         ]
       }[day.id]();
-      const ref={day1:['仁川機場夜班車','https://www.airport.kr/ap_en/1507/subview.do'],day2:['南山公車站序','https://www.seoultower.co.kr/en/visit/transfers'],day3:['종로03 站序','https://koreabus.app/route/11/100900010'],day4:['Costco 楊坪店資訊','https://www.costco.com/warehouse-locations/yangpyung-yeongdeungpo-gu-seoul-seoul-850.html'],day5:['6004 時刻表 · 查 17752','https://airportbusguide.com/ko/routes/6004']}[day.id];
+      const ref={day1:['仁川機場夜班車','https://www.airport.kr/ap_en/1507/subview.do'],day2:['南山公車站序','https://www.seoultower.co.kr/en/visit/transfers'],day3:['종로03 站序','https://koreabus.app/route/11/100900010'],day4:['機場鐵路 AREX','https://www.airportrailroad.com/'],day5:['6004 時刻表 · 查 17752','https://airportbusguide.com/ko/routes/6004']}[day.id];
       return `<section class="trip"><h3>出發時間與轉乘</h3><small>當地時間 · 含步行、候車的預估安排<br>點 ↗ 查路線，實際班次以當天站牌為準</small>`+legs.map(([time,label,desc,from,to,mode])=>{
         const body=`<time>${time}</time><div><b>${label}</b><span>${desc}</span></div>`;
         return to?`<a class="leg" target="_blank" rel="noopener" href="${gmapTransit(to,from).replace('travelmode=transit','travelmode='+(mode||'transit'))}">${body}</a>`:`<div class="leg">${body}</div>`;
